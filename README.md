@@ -1,27 +1,19 @@
-# Winter Overlook — OOC.ai Story Worldview Site
+# ICE BOX — Official OOC.ai Story Worldview
 
-Static, zero-build companion worldview website built for **GitHub Pages**.
+Companion worldview archive, Lockout Anomaly dossier, interactive character expression viewer, and OST player for **ICE BOX**.
 
-## Project Structure
+**Live site (GitHub Pages):** https://miramiwitch.github.io/IceBox/
 
-- `index.html` — Main layout (Hero, Worldview Tabs, Character Dossiers, Locations, Soundtrack Player)
-- `css/style.css` — Winter editorial styling matched to the artwork palette
-- `js/story-data.js` — **Single file to edit** all lore, character bios, locations, OOC.ai URL, and soundtrack tracks
-- `js/app.js` — Interactive tabs, character switcher, lightbox, ambient snowfall, and audio player
-- `assets/images/` — Includes `hero-animated.webp` (seamless wind & snow loop) and `hero-still.jpg`
-- `assets/audio/` — Drop your Suno / ACE-Step `.mp3` tracks here (default theme path: `assets/audio/theme.mp3`)
+## What's Included
 
-## Adding Your Music
+- **Lockout Anomaly Schematic:** Breakdown of all 3 sealed mountain vectors (Downhill Snap-Back, Forest Rejection, Wall Blizzard) and Class 1's active mission.
+- **Worldview Archive:** Tabbed lore dossiers covering the Ice Box Campus, Mage Licensing Law, Ether Leyline Research, and the Mountain Village.
+- **Interactive Student Roster:**
+  - **Herta Yuffe** (*The Cassandra of Ice Box*) — Full expression switcher (`a_1` Neutral, `a_2` Animated Joy, `a_3` Sad, `a_4` Angry, `a_5` Flustered, `a_10` Skill Usage dark-ether mode) + interactive 50/50 Precognition Terminal.
+  - **Haller Toshi** (*Local Vampire Menace*) — Neutral sprite (`b_1`), Ice Magic dossier, and Vampire FAQ.
+  - **Faculty & Open Slots** — Ready for Lead Professor, Lead Researcher, and additional classmates.
+- **Soundtrack Tape Deck:** Wired for `assets/audio/theme.mp3` with lyrics viewer and floating mini-player.
 
-1. Export your track as `.mp3` (e.g., from ACE-Step or Suno).
-2. Save it to `assets/audio/theme.mp3` (or add more entries under `soundtrack` in `js/story-data.js`).
-3. Commit and push to `main`.
+## Easy Editing
 
-## Publishing on GitHub Pages (Free)
-
-1. Create an empty **Public** repository on GitHub (`https://github.com/new`).
-2. Connect and push this repo to `origin/main`.
-3. In your GitHub repo, open **Settings → Pages → Build and deployment**:
-   - **Source:** Deploy from a branch
-   - **Branch:** `main` / `/ (root)` → **Save**
-4. Your live site will be available at `https://<your-username>.github.io/<repo-name>/`.
+All text, characters, expressions, locations, OOC.ai link, and tracks live in [`js/story-data.js`](js/story-data.js). Drop new sprites into `assets/images/characters/` and audio tracks into `assets/audio/`.

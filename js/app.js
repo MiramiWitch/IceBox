@@ -4,38 +4,87 @@
 
   const $ = (sel) => document.querySelector(sel);
 
-  /* ---------- 1. Hydrate Hero & Meta ---------- */
-  document.title = `${data.meta.brand} — Official Story Worldview`;
-  $(".brand-text").textContent = data.meta.brand;
+  /* ---------- 1. Hydrate Meta & Hero ---------- */
+  document.title = `${data.meta.brand} — Official Story Worldview & Incident Archive`;
+  $("#brand-title").textContent = data.meta.brand;
+  $("#alert-bar-text").textContent = data.meta.alertBar;
   $("#hero-eyebrow").textContent = data.meta.eyebrow;
   $("#hero-title").textContent = data.meta.title;
+  $("#hero-tagline").textContent = data.meta.tagline;
   $("#hero-subtitle").textContent = data.meta.subtitle;
-  $("#hero-badge-text").textContent = data.meta.heroBadge;
-  $("#hero-caption").textContent = data.meta.heroCaption;
   $("#world-lead").textContent = data.meta.worldLead;
   $("#footer-credit").textContent = data.meta.footerCredit;
+  $("#ooc-play-link").href = data.meta.oocUrl || "#";
 
-  const oocLink = $("#ooc-play-link");
-  oocLink.href = data.meta.oocUrl || "#";
-
-  const tagsWrap = $("#hero-tags");
-  tagsWrap.innerHTML = data.meta.tags
+  $("#hero-tags").innerHTML = data.meta.tags
     .map((t) => `<span class="tag-chip">${escapeHtml(t)}</span>`)
     .join("");
 
-  // Toggle animated WebP vs static JPG on hero
+  // Interactive Hero Preview Switcher
+  const heroFrame = $("#hero-frame");
   const heroImg = $("#hero-img");
-  const motionBtn = $("#toggle-hero-motion");
-  let motionOn = true;
-  heroImg.src = data.meta.heroAnimated;
-  motionBtn.addEventListener("click", () => {
-    motionOn = !motionOn;
-    heroImg.src = motionOn ? data.meta.heroAnimated : data.meta.heroStill;
-    motionBtn.textContent = motionOn ? "Motion: ON" : "Motion: OFF";
-  });
-  heroImg.addEventListener("click", () => openLightbox(heroImg.src, data.meta.heroCaption));
+  const heroBadgeText = $("#hero-badge-text");
+  const heroCaption = $("#hero-caption");
+  const heroSwitcher = $("#hero-switcher");
+  let activeHeroIdx = 0;
 
-  /* ---------- 2. Worldview Tabs ---------- */
+  function renderHeroPreview() {
+    const p = data.heroPreviews[activeHeroIdx];
+    if (!p) return;
+    heroImg.src = p.src;
+    heroImg.alt = p.caption;
+    heroBadgeText.textContent = p.badge;
+    heroCaption.textContent = p.caption;
+    heroFrame.className = `hero-frame ${p.frameClass || ""}`.trim();
+
+    heroSwitcher.innerHTML = data.heroPreviews
+      .map(
+        (item, idx) => `
+      <button type="button" class="hero-switch-btn ${idx === activeHeroIdx ? "is-active" : ""}" role="tab" aria-selected="${idx === activeHeroIdx}" data-idx="${idx}">
+        ${escapeHtml(item.label)}
+      </button>`
+      )
+      .join("");
+
+    heroSwitcher.querySelectorAll(".hero-switch-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeHeroIdx = Number(btn.dataset.idx);
+        renderHeroPreview();
+      });
+    });
+  }
+  renderHeroPreview();
+  heroImg.addEventListener("click", () => {
+    const p = data.heroPreviews[activeHeroIdx];
+    openLightbox(p.src, p.caption);
+  });
+
+  /* ---------- 2. Section 01: Lockout Anomaly ---------- */
+  $("#anomaly-lead").textContent = data.anomaly.lead;
+  $("#anomaly-grid").innerHTML = data.anomaly.vectors
+    .map(
+      (v) => `
+    <article class="anomaly-card">
+      <div class="anomaly-card-head">
+        <span class="anomaly-code">${escapeHtml(v.code)}</span>
+        <span class="anomaly-status">${escapeHtml(v.status)}</span>
+      </div>
+      <h3>${escapeHtml(v.title)}</h3>
+      <p>${escapeHtml(v.description)}</p>
+      <div class="anomaly-result">${escapeHtml(v.result)}</div>
+    </article>`
+    )
+    .join("");
+
+  $("#mission-banner").innerHTML = `
+    <div>
+      <strong>${escapeHtml(data.anomaly.missionLabel)}</strong>
+      <p>${escapeHtml(data.anomaly.missionText)}</p>
+    </div>
+    <div class="mission-stat">${escapeHtml(data.anomaly.missionStat)}</div>
+  `;
+
+  /* ---------- 3. Section 02: Worldview Tabs ---------- */
   const loreTabs = $("#lore-tabs");
   const lorePanel = $("#lore-panel");
   let activeLoreIdx = 0;
@@ -78,36 +127,101 @@
   }
   renderLore();
 
-  /* ---------- 3. Character Dossiers ---------- */
+  /* ---------- 4. Section 03: Character Roster & Expression Viewer ---------- */
   const charSelector = $("#char-selector");
   const charStage = $("#char-stage");
   let activeCharIdx = 0;
+  const activeExprByChar = {};
+  data.characters.forEach((c) => {
+    activeExprByChar[c.id] = c.defaultExpression || (c.expressions[0]?.id ?? "");
+  });
 
   function renderCharacters() {
+    const c = data.characters[activeCharIdx];
+    document.documentElement.style.setProperty("--accent", c.accent || "#214eb5");
+
     charSelector.innerHTML = data.characters
       .map(
-        (c, idx) => `
+        (ch, idx) => `
       <button type="button" class="char-pill ${idx === activeCharIdx ? "is-active" : ""}" role="tab" aria-selected="${idx === activeCharIdx}" data-idx="${idx}">
-        ${escapeHtml(c.name)}
+        <span class="char-pill-dot" style="background:${escapeAttr(ch.accent || "#214eb5")}"></span>
+        ${escapeHtml(ch.name)}
       </button>`
       )
       .join("");
 
-    const c = data.characters[activeCharIdx];
-    const portraitHtml = c.portrait
-      ? `<img src="${escapeAttr(c.portrait)}" alt="${escapeAttr(c.portraitAlt || c.name)}" data-lightbox-src="${escapeAttr(c.portrait)}" data-lightbox-cap="${escapeAttr(c.name)}" />`
-      : `<div class="char-placeholder">ARTWORK SLOT<br />Drop portrait into assets/images/</div>`;
+    const exprId = activeExprByChar[c.id];
+    const activeExpr =
+      c.expressions.find((e) => e.id === exprId) || c.expressions[0] || null;
+    const isSkillMode = Boolean(activeExpr && activeExpr.isSkill);
+
+    const portraitHtml = activeExpr
+      ? `<img src="${escapeAttr(activeExpr.src)}" alt="${escapeAttr(c.name)} — ${escapeAttr(activeExpr.label)}" data-lightbox-src="${escapeAttr(activeExpr.src)}" data-lightbox-cap="${escapeAttr(c.name)} · ${escapeAttr(activeExpr.label)} (${escapeAttr(activeExpr.code)})" />
+         <span class="sprite-code-badge">${escapeHtml(activeExpr.code)}</span>`
+      : `<div class="char-placeholder">FACULTY &amp; CLASSMATES<br />Drop new sprites into assets/images/characters/</div>`;
+
+    const exprButtonsHtml =
+      c.expressions.length > 0 || (c.upcomingExpressions && c.upcomingExpressions.length > 0)
+        ? `<div class="expr-bar" role="tablist" aria-label="${escapeAttr(c.name)} expressions">
+            ${c.expressions
+              .map(
+                (e) => `
+              <button type="button" class="expr-btn ${e.id === activeExpr?.id ? "is-active" : ""} ${e.isSkill ? "is-skill-btn" : ""}" data-expr-id="${escapeAttr(e.id)}">
+                ${escapeHtml(e.label)}
+              </button>`
+              )
+              .join("")}
+            ${(c.upcomingExpressions || [])
+              .map((u) => `<button type="button" class="expr-btn" disabled>${escapeHtml(u)}</button>`)
+              .join("")}
+          </div>`
+        : "";
+
+    let widgetHtml = "";
+    if (c.widgetType === "oracle" && c.oraclePool) {
+      widgetHtml = `
+        <div class="char-widget">
+          <div class="widget-head">
+            <span class="widget-title">✦ Herta's 50/50 Precognition Terminal</span>
+            <button type="button" class="oracle-btn" id="oracle-flip-btn">Flip Prophecy (50/50)</button>
+          </div>
+          <p class="oracle-output" id="oracle-output">
+            Click to test her accuracy — half the time it comes true, half the time reality does the exact opposite.
+          </p>
+        </div>`;
+    } else if (c.widgetType === "vampireFaq" && c.vampireFaq) {
+      widgetHtml = `
+        <div class="char-widget">
+          <div class="widget-head">
+            <span class="widget-title">⚠ Vampire FAQ (Do NOT Ask Haller These)</span>
+          </div>
+          <ul class="faq-list">
+            ${c.vampireFaq
+              .map(
+                (item) => `<li><strong>${escapeHtml(item.q)}</strong>${escapeHtml(item.a)}</li>`
+              )
+              .join("")}
+          </ul>
+        </div>`;
+    }
 
     charStage.innerHTML = `
-      <article class="char-card">
-        <div class="char-portrait">${portraitHtml}</div>
+      <article class="char-card ${isSkillMode ? "is-skill-mode" : ""}">
+        <div class="char-visual-col">
+          <div class="char-portrait">${portraitHtml}</div>
+          ${exprButtonsHtml}
+          ${activeExpr ? `<p class="expr-caption">${escapeHtml(activeExpr.caption)}</p>` : ""}
+        </div>
+
         <div>
           <div class="char-header-row">
             <h3 class="char-name">${escapeHtml(c.name)}</h3>
             <span class="char-role">${escapeHtml(c.role)}</span>
           </div>
-          <blockquote class="char-quote">${escapeHtml(c.quote)}</blockquote>
+          <p class="char-epithet">${escapeHtml(c.epithet)}</p>
+          ${activeExpr ? `<blockquote class="char-quote">${escapeHtml(activeExpr.quote)}</blockquote>` : ""}
           <p class="char-bio">${escapeHtml(c.bio)}</p>
+
           <div class="char-stats">
             ${c.stats
               .map(
@@ -119,9 +233,12 @@
               )
               .join("")}
           </div>
+
+          ${widgetHtml}
+
           ${
             c.secret
-              ? `<button type="button" class="secret-toggle" id="secret-toggle">▸ Reveal Spoiler / Hidden Dossier</button>
+              ? `<button type="button" class="secret-toggle" id="secret-toggle">▸ Reveal Field Notes / Spoiler File</button>
                  <div class="secret-note" id="secret-note" hidden>${escapeHtml(c.secret)}</div>`
               : ""
           }
@@ -129,6 +246,7 @@
       </article>
     `;
 
+    // Character switcher clicks
     charSelector.querySelectorAll(".char-pill").forEach((btn) => {
       btn.addEventListener("click", () => {
         activeCharIdx = Number(btn.dataset.idx);
@@ -136,6 +254,30 @@
       });
     });
 
+    // Expression switcher clicks
+    charStage.querySelectorAll(".expr-btn[data-expr-id]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeExprByChar[c.id] = btn.dataset.exprId;
+        renderCharacters();
+      });
+    });
+
+    // Herta 50/50 Oracle button
+    const oracleBtn = $("#oracle-flip-btn");
+    const oracleOut = $("#oracle-output");
+    if (oracleBtn && oracleOut && c.oraclePool) {
+      oracleBtn.addEventListener("click", () => {
+        const pick = c.oraclePool[Math.floor(Math.random() * c.oraclePool.length)];
+        const cameTrue = Math.random() < 0.5;
+        const badge = cameTrue
+          ? `<span class="oracle-badge is-true">TRUE (50%)</span>`
+          : `<span class="oracle-badge is-flip">EXACT OPPOSITE (50%)</span>`;
+        const outcome = cameTrue ? pick.trueText : pick.flipText;
+        oracleOut.innerHTML = `${badge}<strong>Prediction:</strong> "${escapeHtml(pick.prophecy)}"<br /><strong>Reality:</strong> ${escapeHtml(outcome)}`;
+      });
+    }
+
+    // Secret toggle
     const secretToggle = $("#secret-toggle");
     const secretNote = $("#secret-note");
     if (secretToggle && secretNote) {
@@ -143,19 +285,22 @@
         const open = !secretNote.hidden;
         secretNote.hidden = open;
         secretToggle.textContent = open
-          ? "▸ Reveal Spoiler / Hidden Dossier"
-          : "▾ Hide Spoiler / Hidden Dossier";
+          ? "▸ Reveal Field Notes / Spoiler File"
+          : "▾ Hide Field Notes / Spoiler File";
       });
     }
 
+    // Portrait lightbox
     const imgEl = charStage.querySelector("img[data-lightbox-src]");
     if (imgEl) {
-      imgEl.addEventListener("click", () => openLightbox(imgEl.dataset.lightboxSrc, imgEl.dataset.lightboxCap));
+      imgEl.addEventListener("click", () =>
+        openLightbox(imgEl.dataset.lightboxSrc, imgEl.dataset.lightboxCap)
+      );
     }
   }
   renderCharacters();
 
-  /* ---------- 4. Locations Grid ---------- */
+  /* ---------- 5. Section 04: Locations ---------- */
   const locGrid = $("#locations-grid");
   locGrid.innerHTML = data.locations
     .map((loc) => {
@@ -175,10 +320,12 @@
     .join("");
 
   locGrid.querySelectorAll("img[data-lightbox-src]").forEach((imgEl) => {
-    imgEl.addEventListener("click", () => openLightbox(imgEl.dataset.lightboxSrc, imgEl.dataset.lightboxCap));
+    imgEl.addEventListener("click", () =>
+      openLightbox(imgEl.dataset.lightboxSrc, imgEl.dataset.lightboxCap)
+    );
   });
 
-  /* ---------- 5. Soundtrack Audio Player ---------- */
+  /* ---------- 6. Section 05: Soundtrack Player ---------- */
   const audio = $("#audio-el");
   const ostCover = $("#ost-cover");
   const ostVinyl = $("#ost-vinyl");
@@ -249,7 +396,7 @@
       .catch(() => {
         setPlayingUI(false);
         const tr = data.soundtrack[activeTrackIdx];
-        ostStatus.textContent = `Audio file not found yet — drop your MP3 at ${tr.src} to enable playback.`;
+        ostStatus.textContent = `Audio file not added yet — drop your MP3 at ${tr.src} to enable playback.`;
       });
   }
 
@@ -315,7 +462,7 @@
 
   loadTrack(0, false);
 
-  /* ---------- 6. Lightbox ---------- */
+  /* ---------- 7. Lightbox ---------- */
   const lightbox = $("#lightbox");
   const lightboxImg = $("#lightbox-img");
   const lightboxCap = $("#lightbox-caption");
@@ -340,7 +487,7 @@
     if (e.key === "Escape" && !lightbox.hidden) closeLightbox();
   });
 
-  /* ---------- 7. Subtle Background Snow Canvas ---------- */
+  /* ---------- 8. Subtle Background Snow Canvas ---------- */
   const canvas = $("#snow-canvas");
   const ctx = canvas.getContext("2d");
   const snowBtn = $("#toggle-snow-btn");
@@ -354,11 +501,11 @@
     flakes = Array.from({ length: count }, () => ({
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height,
-      r: 1.2 + Math.random() * 2.6,
+      r: 1.2 + Math.random() * 2.5,
       vx: 0.25 + Math.random() * 0.45,
-      vy: 0.35 + Math.random() * 0.65,
+      vy: 0.35 + Math.random() * 0.6,
       phase: Math.random() * Math.PI * 2,
-      alpha: 0.25 + Math.random() * 0.45
+      alpha: 0.24 + Math.random() * 0.42
     }));
   }
 

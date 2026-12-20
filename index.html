@@ -3,35 +3,45 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Winter Overlook — Official Story Worldview</title>
-  <meta name="description" content="Official worldview archive, character dossiers, locations, and original soundtrack for our OOC.ai winter story." />
+  <title>ICE BOX — Official Story Worldview &amp; Incident Archive</title>
+  <meta name="description" content="Official worldview archive, Lockout Anomaly files, student dossiers, and soundtrack for ICE BOX on OOC.ai." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <!-- Subtle ambient winter snowfall canvas -->
   <canvas id="snow-canvas" aria-hidden="true"></canvas>
 
-  <!-- Floating Navigation -->
+  <!-- Live Anomaly Alert Ticker -->
+  <div class="alert-bar" role="status">
+    <div class="alert-bar-inner">
+      <span class="alert-pill">ANOMALY ACTIVE</span>
+      <span class="alert-text" id="alert-bar-text">
+        ICE BOX REMOTE CAMPUS · MOUNTAIN ISOLATION LOCKOUT (~1 MONTH) · EXIT VECTORS: 0/3 OPEN · LEYLINE DENSITY: CRITICAL
+      </span>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation -->
   <header class="site-header" id="top">
     <div class="header-inner">
-      <a href="#top" class="brand" id="brand-title">
+      <a href="#top" class="brand">
         <span class="brand-dot" aria-hidden="true"></span>
-        <span class="brand-text">WINTER OVERLOOK</span>
+        <span class="brand-text" id="brand-title">ICE BOX</span>
       </a>
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="#world">World</a>
-        <a href="#characters">Characters</a>
-        <a href="#locations">Locations</a>
-        <a href="#soundtrack">Soundtrack</a>
+        <a href="#anomaly">Lockout</a>
+        <a href="#world">Worldview</a>
+        <a href="#characters">Roster</a>
+        <a href="#locations">Campus &amp; Village</a>
+        <a href="#soundtrack">OST</a>
       </nav>
       <div class="header-actions">
         <button class="icon-btn" id="toggle-snow-btn" type="button" title="Toggle page snowfall" aria-label="Toggle page snowfall">
           ❄
         </button>
-        <a href="#" class="cta-pill" id="ooc-play-link" target="_blank" rel="noopener noreferrer">
+        <a href="https://ooc.ai" class="cta-pill" id="ooc-play-link" target="_blank" rel="noopener noreferrer">
           Play on OOC <span aria-hidden="true">↗</span>
         </a>
       </div>
@@ -43,120 +53,141 @@
     <section class="hero">
       <div class="hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow" id="hero-eyebrow">OOC.AI ORIGINAL WORLDVIEW ARCHIVE</p>
-          <h1 class="hero-title" id="hero-title">Still, the Snow's Too Bright to Hate Today</h1>
-          <p class="hero-subtitle" id="hero-subtitle">
-            Same road, same cold air, same quiet mountain town down in the valley — until something small catches the winter light.
+          <p class="eyebrow" id="hero-eyebrow">MAGE UNIVERSITY REMOTE ANNEX · INCIDENT ARCHIVE</p>
+          <h1 class="hero-title" id="hero-title">ICE BOX</h1>
+          <p class="hero-tagline" id="hero-tagline">
+            A snowbound mountain dumping ground for delinquent mages — now sealed off from the outside world.
           </p>
+          <p class="hero-subtitle" id="hero-subtitle"></p>
           <div class="hero-meta" id="hero-tags"></div>
           <div class="hero-buttons">
-            <a href="#world" class="btn-primary">Explore the World</a>
-            <button type="button" class="btn-secondary" id="hero-play-ost">
-              <span class="play-icon" aria-hidden="true">▶</span> Listen to Theme
+            <a href="#anomaly" class="btn-primary">Inspect the Lockout</a>
+            <a href="#characters" class="btn-secondary">Meet the Students</a>
+            <button type="button" class="btn-ghost" id="hero-play-ost">
+              <span aria-hidden="true">▶</span> OST
             </button>
           </div>
         </div>
 
         <figure class="hero-visual">
-          <div class="hero-frame">
+          <div class="hero-frame" id="hero-frame">
             <img
               id="hero-img"
               src="assets/images/hero-animated.webp"
-              alt="Blue-haired character with round glasses holding a warm coffee cup overlooking a snowy valley"
+              alt="Herta Yuffe overlooking the snowbound village of Ice Box"
               loading="eager"
             />
-            <div class="frame-badge">
+            <div class="frame-badge" id="hero-badge">
               <span class="pulse-dot" aria-hidden="true"></span>
-              <span id="hero-badge-text">LIVE SCENE · OVERLOOK RIDGE</span>
+              <span id="hero-badge-text">LIVE SCENE · HERTA YUFFE</span>
             </div>
-            <button type="button" class="motion-toggle" id="toggle-hero-motion" title="Switch between animated WebP and static artwork">
-              Motion: ON
-            </button>
           </div>
-          <figcaption class="hero-caption" id="hero-caption">
-            FIG. 01 — Late afternoon above the valley, two cups from the station vending machine.
-          </figcaption>
+          <div class="hero-switcher" id="hero-switcher" role="tablist" aria-label="Featured character previews"></div>
+          <figcaption class="hero-caption" id="hero-caption"></figcaption>
         </figure>
       </div>
     </section>
 
-    <!-- Worldview & Lore -->
+    <!-- Section 01: The Lockout Anomaly -->
+    <section class="section section-dark" id="anomaly">
+      <div class="section-inner">
+        <div class="section-head">
+          <span class="section-num">01 / INCIDENT FILE · ~30 DAYS AGO</span>
+          <h2 class="section-title">The Mountain Lockout</h2>
+          <p class="section-lead" id="anomaly-lead"></p>
+        </div>
+
+        <div class="anomaly-grid" id="anomaly-grid"></div>
+
+        <div class="mission-banner" id="mission-banner"></div>
+      </div>
+    </section>
+
+    <!-- Section 02: Worldview & Lore Archive -->
     <section class="section" id="world">
       <div class="section-head">
-        <span class="section-num">01 / WORLDVIEW</span>
-        <h2 class="section-title">Notes on This Quiet Place</h2>
+        <span class="section-num">02 / WORLDVIEW ARCHIVE</span>
+        <h2 class="section-title">Campus, Law &amp; Leylines</h2>
         <p class="section-lead" id="world-lead"></p>
       </div>
 
       <div class="world-layout">
-        <div class="lore-tabs" id="lore-tabs" role="tablist" aria-label="Worldview topics"></div>
+        <div class="lore-tabs" id="lore-tabs" role="tablist" aria-label="Worldview files"></div>
         <article class="lore-panel" id="lore-panel" role="tabpanel"></article>
       </div>
     </section>
 
-    <!-- Character Dossiers -->
+    <!-- Section 03: Student & Faculty Roster -->
     <section class="section section-tinted" id="characters">
-      <div class="section-head">
-        <span class="section-num">02 / CHARACTERS</span>
-        <h2 class="section-title">Who You'll Meet in the Cold</h2>
-        <p class="section-lead">Select a dossier to inspect notes, voice cues, and hidden details.</p>
-      </div>
+      <div class="section-inner">
+        <div class="section-head">
+          <span class="section-num">03 / CLASS 1 ROSTER &amp; EXPRESSIONS</span>
+          <h2 class="section-title">Delinquents, Idiots &amp; Prodigies</h2>
+          <p class="section-lead">
+            One class. One Lead Professor, one Lead Researcher, and way too much unregulated ether. Switch characters and click expression tags to preview sprites.
+          </p>
+        </div>
 
-      <div class="char-selector" id="char-selector" role="tablist" aria-label="Characters"></div>
-      <div class="char-stage" id="char-stage"></div>
+        <div class="char-selector" id="char-selector" role="tablist" aria-label="Characters"></div>
+        <div class="char-stage" id="char-stage"></div>
+      </div>
     </section>
 
-    <!-- Locations & Visual Archive -->
+    <!-- Section 04: Campus & Village Locations -->
     <section class="section" id="locations">
       <div class="section-head">
-        <span class="section-num">03 / LOCATIONS &amp; ARCHIVE</span>
-        <h2 class="section-title">Postcards from the Valley</h2>
-        <p class="section-lead">Key places where the story unfolds. Click any artwork to view full size.</p>
+        <span class="section-num">04 / CAMPUS &amp; VILLAGE MAP</span>
+        <h2 class="section-title">Snowbound Territory</h2>
+        <p class="section-lead">
+          Where the students study, fight, hoard coffee, and occasionally try to solve a spatial anomaly.
+        </p>
       </div>
 
       <div class="locations-grid" id="locations-grid"></div>
     </section>
 
-    <!-- Soundtrack & Lyrics -->
+    <!-- Section 05: Soundtrack -->
     <section class="section section-tinted" id="soundtrack">
-      <div class="section-head">
-        <span class="section-num">04 / ORIGINAL SOUNDTRACK</span>
-        <h2 class="section-title">Tape Deck &amp; Liner Notes</h2>
-        <p class="section-lead">Atmosphere tracks curated for reading and playing the story.</p>
-      </div>
-
-      <div class="ost-card">
-        <div class="ost-left">
-          <div class="ost-cover-wrap">
-            <img id="ost-cover" src="assets/images/hero-still.jpg" alt="Soundtrack cover art" />
-            <div class="ost-vinyl" id="ost-vinyl" aria-hidden="true"></div>
-          </div>
-          <div class="ost-now-playing">
-            <span class="mono-label" id="ost-track-num">TRACK 01</span>
-            <h3 id="ost-track-title">Lost Again (Snow Glare)</h3>
-            <p class="ost-vibe" id="ost-track-vibe">Japanese Shoegaze × 90s Desert Rock · 90 BPM</p>
-            <div class="ost-controls">
-              <button type="button" class="ost-play-btn" id="ost-play-btn" aria-label="Play or pause track">▶</button>
-              <div class="ost-progress-wrap">
-                <input type="range" id="ost-seek" min="0" max="100" value="0" aria-label="Track progress" />
-                <div class="ost-times">
-                  <span id="ost-time-cur">0:00</span>
-                  <span id="ost-time-dur">--:--</span>
-                </div>
-              </div>
-            </div>
-            <p class="ost-status" id="ost-status"></p>
-          </div>
+      <div class="section-inner">
+        <div class="section-head">
+          <span class="section-num">05 / ORIGINAL SOUNDTRACK</span>
+          <h2 class="section-title">Tape Deck &amp; Liner Notes</h2>
+          <p class="section-lead">Late-night winter fuzz, shoegaze reverb, and campus static.</p>
         </div>
 
-        <div class="ost-right">
-          <div class="ost-tracklist" id="ost-tracklist"></div>
-          <div class="lyrics-box">
-            <div class="lyrics-header">
-              <span class="mono-label">LINER NOTES / LYRICS</span>
-              <button type="button" class="text-btn" id="toggle-lyrics-btn">Hide Lyrics</button>
+        <div class="ost-card">
+          <div class="ost-left">
+            <div class="ost-cover-wrap">
+              <img id="ost-cover" src="assets/images/characters/herta_skill.webp" alt="Soundtrack cover art" />
+              <div class="ost-vinyl" id="ost-vinyl" aria-hidden="true"></div>
             </div>
-            <pre class="lyrics-content" id="lyrics-content"></pre>
+            <div class="ost-now-playing">
+              <span class="mono-label" id="ost-track-num">TRACK 01</span>
+              <h3 id="ost-track-title">Lost Again (Snow Glare)</h3>
+              <p class="ost-vibe" id="ost-track-vibe">Japanese Shoegaze × 90s Desert Rock · 90 BPM</p>
+              <div class="ost-controls">
+                <button type="button" class="ost-play-btn" id="ost-play-btn" aria-label="Play or pause track">▶</button>
+                <div class="ost-progress-wrap">
+                  <input type="range" id="ost-seek" min="0" max="100" value="0" aria-label="Track progress" />
+                  <div class="ost-times">
+                    <span id="ost-time-cur">0:00</span>
+                    <span id="ost-time-dur">--:--</span>
+                  </div>
+                </div>
+              </div>
+              <p class="ost-status" id="ost-status"></p>
+            </div>
+          </div>
+
+          <div class="ost-right">
+            <div class="ost-tracklist" id="ost-tracklist"></div>
+            <div class="lyrics-box">
+              <div class="lyrics-header">
+                <span class="mono-label">LINER NOTES / LYRICS</span>
+                <button type="button" class="text-btn" id="toggle-lyrics-btn">Hide Lyrics</button>
+              </div>
+              <pre class="lyrics-content" id="lyrics-content"></pre>
+            </div>
           </div>
         </div>
       </div>
@@ -165,8 +196,8 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <p id="footer-credit">Built as a companion worldview archive for OOC.ai.</p>
-      <p class="mono-label">EDIT ALL LORE &amp; TRACKS IN <code>js/story-data.js</code></p>
+      <p id="footer-credit">ICE BOX — Official Worldview &amp; Incident Archive for OOC.ai.</p>
+      <p class="mono-label">EDIT ROSTER &amp; LORE IN <code>js/story-data.js</code></p>
     </div>
   </footer>
 
@@ -174,7 +205,7 @@
   <aside class="mini-player" id="mini-player" aria-label="Mini soundtrack player">
     <button type="button" class="mini-play-btn" id="mini-play-btn" aria-label="Play or pause">▶</button>
     <div class="mini-info">
-      <span class="mini-label">OST</span>
+      <span class="mini-label">ICE BOX OST</span>
       <span class="mini-title" id="mini-title">Lost Again (Snow Glare)</span>
     </div>
     <a href="#soundtrack" class="mini-jump" title="Jump to soundtrack">♫</a>
