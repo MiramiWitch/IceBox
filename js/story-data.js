@@ -369,7 +369,7 @@ window.STORY_DATA = {
       name: "Shrike",
       epithet: "The Wrangler · The Jailer · Former Mage-Killer",
       role: "Lead Professor · Permanent Mountain Resident",
-      accent: "#a8325f",
+      accent: "#141821",
       defaultExpression: "c_1",
       bio:
         "Codename only — her real name is strictly redacted. Before the Lockout started trapping students on the peak for her, Shrike was Ice Box's wrangler and jailer. Serious, genuinely terrifying, and perpetually framed as if the entire world around her is about to mourn. Back in the day she hunted rogue mages deemed threats to everyone around them; now she's a dedicated weirdo professor who takes her job seriously while accidentally making the whole class burst out laughing with bone-dry humor and bizarre mid-lecture tangents.",
