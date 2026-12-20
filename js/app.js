@@ -145,6 +145,7 @@
         (ch, idx) => `
       <button type="button" class="char-pill ${idx === activeCharIdx ? "is-active" : ""}" role="tab" aria-selected="${idx === activeCharIdx}" data-idx="${idx}">
         <span class="char-pill-dot" style="background:${escapeAttr(ch.accent || "#214eb5")}"></span>
+        ${ch.code ? `<span style="opacity:0.65;font-family:var(--font-mono);font-size:0.75rem">${escapeHtml(ch.code)}</span>` : ""}
         ${escapeHtml(ch.name)}
       </button>`
       )
@@ -201,6 +202,46 @@
                 (item) => `<li><strong>${escapeHtml(item.q)}</strong>${escapeHtml(item.a)}</li>`
               )
               .join("")}
+          </ul>
+        </div>`;
+    } else if (c.widgetType === "tangents" && c.tangents) {
+      const first = c.tangents[0];
+      widgetHtml = `
+        <div class="char-widget">
+          <div class="widget-head">
+            <span class="widget-title">✦ Mid-Lecture Tangent Archive</span>
+            <button type="button" class="oracle-btn" id="tangent-btn">Next Tangent</button>
+          </div>
+          <p class="oracle-output" id="tangent-output">
+            <span class="tangent-tag">${escapeHtml(first.topic)}</span>${escapeHtml(first.line)}
+          </p>
+        </div>`;
+    } else if (c.widgetType === "rumors" && c.rumors) {
+      const first = c.rumors[0];
+      widgetHtml = `
+        <div class="char-widget">
+          <div class="widget-head">
+            <span class="widget-title">◈ Rooftop Rumor Mill &amp; Barter Desk</span>
+            <button type="button" class="oracle-btn" id="rumor-btn">Propose a Deal</button>
+          </div>
+          <p class="oracle-output" id="rumor-output">
+            <span class="rumor-tag">${escapeHtml(first.price)}</span>${escapeHtml(first.rumor)}
+          </p>
+        </div>`;
+    } else if (c.widgetType === "streamCard" && c.streamInfo) {
+      const st = c.streamInfo;
+      widgetHtml = `
+        <div class="char-widget">
+          <div class="widget-head">
+            <span class="widget-title">♫ ${escapeHtml(st.band)} — Mountain Stream</span>
+          </div>
+          <div class="stream-meta">
+            <span class="stream-pill">${escapeHtml(st.status)}</span>
+            <span class="stream-pill is-warn">${escapeHtml(st.tourNote)}</span>
+          </div>
+          <p class="oracle-output">${escapeHtml(st.bandwidthBlame)}</p>
+          <ul class="stream-setlist">
+            ${st.setlist.map((song) => `<li>${escapeHtml(song)}</li>`).join("")}
           </ul>
         </div>`;
     }
@@ -274,6 +315,30 @@
           : `<span class="oracle-badge is-flip">EXACT OPPOSITE (50%)</span>`;
         const outcome = cameTrue ? pick.trueText : pick.flipText;
         oracleOut.innerHTML = `${badge}<strong>Prediction:</strong> "${escapeHtml(pick.prophecy)}"<br /><strong>Reality:</strong> ${escapeHtml(outcome)}`;
+      });
+    }
+
+    // Shrike Mid-Lecture Tangent button
+    const tangentBtn = $("#tangent-btn");
+    const tangentOut = $("#tangent-output");
+    if (tangentBtn && tangentOut && c.tangents) {
+      let tIdx = 0;
+      tangentBtn.addEventListener("click", () => {
+        tIdx = (tIdx + 1) % c.tangents.length;
+        const t = c.tangents[tIdx];
+        tangentOut.innerHTML = `<span class="tangent-tag">${escapeHtml(t.topic)}</span>${escapeHtml(t.line)}`;
+      });
+    }
+
+    // Kakya Rumor Barter button
+    const rumorBtn = $("#rumor-btn");
+    const rumorOut = $("#rumor-output");
+    if (rumorBtn && rumorOut && c.rumors) {
+      let rIdx = 0;
+      rumorBtn.addEventListener("click", () => {
+        rIdx = (rIdx + 1) % c.rumors.length;
+        const r = c.rumors[rIdx];
+        rumorOut.innerHTML = `<span class="rumor-tag">${escapeHtml(r.price)}</span>${escapeHtml(r.rumor)}`;
       });
     }
 
