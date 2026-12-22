@@ -691,13 +691,18 @@
     }));
   }
 
-  function tickSnow() {
+  let lastSnowTime = 0;
+  function tickSnow(now) {
+    requestAnimationFrame(tickSnow);
+    if (now - lastSnowTime < 32) return; // Cap at ~30fps to prevent GPU compositor thrashing
+    lastSnowTime = now;
+
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     if (snowEnabled) {
       for (const f of flakes) {
-        f.phase += 0.015;
-        f.x += f.vx + Math.sin(f.phase) * 0.22;
-        f.y += f.vy;
+        f.phase += 0.025;
+        f.x += f.vx * 1.4 + Math.sin(f.phase) * 0.3;
+        f.y += f.vy * 1.4;
         if (f.x > canvas.width + 10) f.x = -10;
         if (f.y > canvas.height + 10) {
           f.y = -10;
@@ -709,18 +714,18 @@
         ctx.fill();
       }
     }
-    requestAnimationFrame(tickSnow);
   }
 
   snowBtn.classList.toggle("is-off", !snowEnabled);
   snowBtn.addEventListener("click", () => {
     snowEnabled = !snowEnabled;
     snowBtn.classList.toggle("is-off", !snowEnabled);
+    if (!snowEnabled) ctx.clearRect(0, 0, canvas.width, canvas.height);
   });
 
   window.addEventListener("resize", resizeCanvas);
   resizeCanvas();
-  tickSnow();
+  requestAnimationFrame(tickSnow);
 
   /* ---------- Utilities ---------- */
   function escapeHtml(str) {
