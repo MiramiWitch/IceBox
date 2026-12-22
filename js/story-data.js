@@ -1,7 +1,7 @@
 /**
  * ICE BOX — SINGLE SOURCE OF TRUTH FOR ALL LORE, CHARACTERS, SPRITES & OST
  * ------------------------------------------------------------------------
- * Add new students, expressions, locations, or tracks here — no HTML edits needed.
+ * Add new students, outdoor/indoor expressions, locations, or tracks here.
  */
 window.STORY_DATA = {
   meta: {
@@ -13,8 +13,8 @@ window.STORY_DATA = {
     tagline:
       "A remote snow-peak campus for delinquent mages — hermetically sealed from the outside world.",
     subtitle:
-      "One class. One ex-mage-killer Professor, one Lead Researcher, and a volatile hotpot of messy idiots with terrifyingly strong magic, trapped on a perpetually frozen leyline mountain with a village of unfazed locals and beastfolk.",
-    oocUrl: "https://ooc.ai", // Replace with your direct ICE BOX OOC.ai story URL once published
+      "One class. One ex-mage-killer Professor, one perception-bending Lead Researcher, a bombastic Banner Knight-Mage, and a volatile hotpot of messy idiots trapped on a frozen leyline mountain — while something ancient sings from the peaks.",
+    oocUrl: "https://ooc.ai",
     tags: [
       "Mage University Delinquents",
       "Leyline Isolation Mystery",
@@ -36,19 +36,11 @@ window.STORY_DATA = {
       frameClass: ""
     },
     {
-      id: "herta-skill",
-      label: "✦ Herta (Skill)",
-      src: "assets/images/characters/herta_skill.webp",
-      badge: "A · ETHER PRECOGNITION (50/50)",
-      caption: "FIG. 02 — Herta activating her future-sight at night. Fifty percent accurate; fifty percent the exact opposite.",
-      frameClass: "is-skill"
-    },
-    {
       id: "haller-live",
       label: "⚡ Haller",
       src: "assets/images/characters/haller_neutral.webp",
       badge: "B · HALLER TOSHI",
-      caption: "FIG. 03 — Haller Toshi: local vampire menace, Ice Magic user, frozen blood popsicle enthusiast.",
+      caption: "FIG. 02 — Haller Toshi: local vampire menace, Ice Magic user, frozen blood popsicle enthusiast.",
       frameClass: "is-crimson"
     },
     {
@@ -56,7 +48,7 @@ window.STORY_DATA = {
       label: "✦ Shrike",
       src: "assets/images/characters/shrike_neutral.webp",
       badge: "C · PROF. SHRIKE [REDACTED]",
-      caption: "FIG. 04 — Lead Professor Shrike. Former mage-killer, permanent resident, wrangler & jailer.",
+      caption: "FIG. 03 — Lead Professor Shrike. Former mage-killer, permanent resident, wrangler & jailer.",
       frameClass: "is-obsidian"
     },
     {
@@ -64,7 +56,7 @@ window.STORY_DATA = {
       label: "◈ Kakya",
       src: "assets/images/characters/kakya_neutral.webp",
       badge: "D · KAKYA PAPRIKA",
-      caption: "FIG. 05 — Kakya Paprika: rooftop gargoyle harpy, rumor broker, and certified campus menace.",
+      caption: "FIG. 04 — Kakya Paprika: rooftop gargoyle harpy, rumor broker, and certified campus menace.",
       frameClass: "is-amber"
     },
     {
@@ -72,8 +64,24 @@ window.STORY_DATA = {
       label: "♫ Tsar",
       src: "assets/images/characters/tsar_neutral.webp",
       badge: "E · AS'BIREY \"TSAR\" KALLAMEY",
-      caption: "FIG. 06 — Tsar: elven reject heir, Matryoshka Rubiginosa v-kei frontman, effortless honor student.",
+      caption: "FIG. 05 — Tsar: elven reject heir, Matryoshka Rubiginosa v-kei frontman, effortless honor student.",
       frameClass: "is-wine"
+    },
+    {
+      id: "tabitha-live",
+      label: "✿ Tabitha",
+      src: "assets/images/characters/tabitha_neutral.webp",
+      badge: "G · TABITHA (LEAD RESEARCHER)",
+      caption: "FIG. 06 — Tabitha: warm smile, jet-black highlight matching Shrike, terrifying toxin-based perception magic.",
+      frameClass: "is-blossom"
+    },
+    {
+      id: "knight-live",
+      label: "⚑ Bannerholder",
+      src: "assets/images/characters/knight_outdoors.webp",
+      badge: "H · ICE BOX BANNER KNIGHT-MAGE",
+      caption: "FIG. 07 — The university's messiest Bannerholder: undeniably brave, wildly bombastic, peak shoujo energy.",
+      frameClass: "is-blaze"
     }
   ],
 
@@ -108,8 +116,8 @@ window.STORY_DATA = {
     ],
     missionLabel: "ACTIVE OBJECTIVE // CLASS 1",
     missionText:
-      "Figure out what triggered the Mountain Lockout, trace how the underlying Ether Leylines were hijacked or fractured, and break the phenomenon — while surviving dorm life, Shrike's weapon-tangent lectures, and unstable Wi-Fi.",
-    missionStat: "CLASS ROSTER: Prof. Shrike · Lead Researcher · Herta · Haller · Kakya · Tsar · + More"
+      "Figure out what triggered the Mountain Lockout, trace how the underlying Ether Leylines were hijacked or fractured, and break the phenomenon — while surviving dorm life, Shrike's weapon tangents, Tabitha's dark humor, and whatever sings at the summit.",
+    missionStat: "STAFF: Prof. Shrike & Tabitha · ROSTER: Herta · Haller · Kakya · Tsar · Bannerholder · [???]"
   },
 
   lore: [
@@ -120,26 +128,26 @@ window.STORY_DATA = {
       title: "Where Difficult Mages Get Sent to Cool Off",
       paragraphs: [
         "Officially, Ice Box is just one satellite campus among many operated by the Mage University. Unofficially, it is the dumping ground for delinquents, disciplinary nightmares, and students with abilities or reputations too volatile for main-campus etiquette.",
-        "The entire student body fits into a single chaotic class overseen by two permanent mountain residents: Lead Professor Shrike — formerly the campus wrangler and jailer before the Lockout started doing that job for her — and the Lead Researcher."
+        "The entire student body fits into a single chaotic class overseen by two permanent mountain residents: Lead Professor Shrike (the wrangler and jailer) and Lead Researcher Tabitha (Shrike's closest friend and leyline specialist). Like every campus, Ice Box also fields an official Banner Knight-Mage from the Knight Order."
       ],
       facts: [
-        { label: "Faculty", value: "Prof. Shrike & Lead Researcher (Permanent Residents)" },
-        { label: "Reputation", value: "Messy even by mage-uni standards" },
+        { label: "Permanent Staff", value: "Prof. Shrike & Lead Researcher Tabitha" },
+        { label: "Campus Banner", value: "Held by Ice Box's messiest Knight-Mage (H)" },
         { label: "Mountain Internet", value: "Abysmal (especially when Herta is gambling)" }
       ]
     },
     {
       id: "law",
       code: "FILE 02",
-      name: "Mage Licensing Law",
+      name: "Mage Licensing & Knights",
       title: "No Diploma, No Magic Outside School Grounds",
       paragraphs: [
-        "Under national law, mages are strictly required to graduate from an accredited mage university before they are legally permitted to cast magic outside school grounds.",
-        "Because graduation is the only legal path to using your own power in society, mage universities naturally collect a staggering concentration of eccentrics, misfits, and borderline lunatics — and Ice Box collects the ones even those universities couldn't tolerate."
+        "Under national law, mages are strictly required to graduate from an accredited mage university before they are legally permitted to cast magic outside school grounds — filling every mage campus with eccentric weirdos, and Ice Box with the worst of them.",
+        "The Knight Order works closely alongside mage universities, assigning a prestigious Bannerholder knight-mage to represent and protect each campus. Ice Box got the most bombastic, over-the-top one in the entire order."
       ],
       facts: [
         { label: "Legal Rule", value: "University graduation mandatory for public magic" },
-        { label: "Side Effect", value: "Every mage campus is packed with weirdos" },
+        { label: "Knight Order", value: "Close allies — 1 Bannerholder per campus" },
         { label: "Ice Box Tier", value: "Peak concentration of delinquents & prodigies" }
       ]
     },
@@ -147,30 +155,30 @@ window.STORY_DATA = {
       id: "leylines",
       code: "FILE 03",
       name: "Ether Leyline Hub",
-      title: "High-Density Research on Unstable Ground",
+      title: "Hard-Magic Research vs. Unexplained Folklore",
       paragraphs: [
-        "Ice Box wasn't built on an inhospitable snowy mountain purely out of spite. The peak sits directly over a dense nexus of intersecting Ether Leylines, making it an extraordinary site for cutting-edge ether energy research.",
-        "Not a single instrument registered a spike before the Lockout hit — which makes the sudden spatial seal even more disturbing. The only person who saw it coming was Herta Yuffe, and nobody believed her."
+        "Ice Box sits directly over a dense nexus of intersecting Ether Leylines, making it Tabitha's life's work and an extraordinary hub for rigorous, hard-magic ether energy research.",
+        "Not a single instrument registered a spike before the Lockout hit — which makes the sudden spatial seal even more disturbing. Rumors whisper of an ancient, non-native singing figure atop the peak whose power doesn't obey hard-magic rules at all."
       ],
       facts: [
-        { label: "Primary Focus", value: "Ether energy & leyline convergence studies" },
-        { label: "Pre-Lockout Signs", value: "Zero anomalous readings detected" },
-        { label: "Prime Suspect", value: "Leyline resonance / unknown external trigger" }
+        { label: "Lead Researcher", value: "Tabitha (Leyline Convergence Specialist)" },
+        { label: "Pre-Lockout Signs", value: "Zero anomalous instrument readings" },
+        { label: "Mountain Rumor", value: "Haunting opera singing heard near the summit" }
       ]
     },
     {
       id: "village",
       code: "FILE 04",
       name: "The Mountain Village",
-      title: "Normal Folk, Beastfolk & Unfazed Neighbors",
+      title: "Normal Folk, Beastfolk & Five Generations of Stories",
       paragraphs: [
-        "Nestled alongside the campus is a snowbound mountain village inhabited mostly by ordinary humans and beastfolk. Rather than fearing the loud mage delinquents up the road, the locals warmly accept the campus as part of village life.",
-        "Between vending-machine coffee runs, frozen blood popsicles stocked for Haller, Kakya perching on roofs like a gargoyle eavesdropping on gossip, and Shrike buying groceries like a walking funeral, the village has seen everything."
+        "Nestled alongside the campus is a snowbound mountain village inhabited mostly by ordinary humans and beastfolk who warmly accept the chaotic mage campus as part of village life.",
+        "Village elders still pass down five generations' worth of quiet folklore about the mountain's mist, the looping woods, and the mischievous owl-winged songstress who watches travelers wander in circles."
       ],
       facts: [
         { label: "Residents", value: "Ordinary humans & beastfolk" },
         { label: "Campus Relations", value: "Accepted as part of the village" },
-        { label: "Local Hazards", value: "Rooftop harpies, stray ice spells, rumor inflation" }
+        { label: "Local Folklore", value: "Don't follow an opera voice into the pines" }
       ]
     }
   ],
@@ -271,6 +279,7 @@ window.STORY_DATA = {
           label: "✦ Skill Usage",
           src: "assets/images/characters/herta_skill.webp",
           isSkill: true,
+          skillModeClass: "is-skill-mode",
           quote: "\"Fifty percent chance this is exactly what happens. Fifty percent chance reality flips it upside down. Still want to know?\"",
           caption: "Ether Precognition active — iridescent butterflies trace branching futures."
         },
@@ -283,6 +292,8 @@ window.STORY_DATA = {
           caption: "Golden hour over the valley — rare unguarded moment."
         }
       ],
+      indoorExpressions: [],
+      indoorPlaceholder: "HERTA'S INDOOR ART · COMING SOON\n(Currently buried under 14 empty coffee cups & open prediction-market tabs.)",
       widgetType: "oracle",
       oraclePool: [
         {
@@ -306,9 +317,9 @@ window.STORY_DATA = {
           flipText: "Twenty-five minute deadpan tangent on the ergonomics of 17th-century polearms in humid weather."
         },
         {
-          prophecy: "Kakya won't drop snow on anyone from the dorm roof today.",
-          trueText: "She's weirdly polite today — probably planning something worse.",
-          flipText: "Direct hit on Haller's cap from three stories up. A fistfight starts in 8 seconds."
+          prophecy: "The Bannerholder won't break a doorway making an heroic entrance today.",
+          trueText: "She opens the door normally for once. Everyone checks for fever.",
+          flipText: "Hinges sheared clean off the lecture hall while shouting an inspirational speech."
         }
       ],
       secret:
@@ -341,6 +352,8 @@ window.STORY_DATA = {
         }
       ],
       upcomingExpressions: ["Joy (Soon)", "Angry (Soon)", "Skill (Soon)"],
+      indoorExpressions: [],
+      indoorPlaceholder: "HALLER'S INDOOR ART · COMING SOON\n(Dorm room temperature: -4°C by choice. Mini-fridge 100% blood popsicles.)",
       widgetType: "vampireFaq",
       vampireFaq: [
         {
@@ -372,11 +385,11 @@ window.STORY_DATA = {
       accent: "#141821",
       defaultExpression: "c_1",
       bio:
-        "Codename only — her real name is strictly redacted. Before the Lockout started trapping students on the peak for her, Shrike was Ice Box's wrangler and jailer. Serious, genuinely terrifying, and perpetually framed as if the entire world around her is about to mourn. Back in the day she hunted rogue mages deemed threats to everyone around them; now she's a dedicated weirdo professor who takes her job seriously while accidentally making the whole class burst out laughing with bone-dry humor and bizarre mid-lecture tangents.",
+        "Codename only — her real name is strictly redacted. Before the Lockout started trapping students on the peak for her, Shrike was Ice Box's wrangler and jailer. Serious, genuinely terrifying, and perpetually framed as if the entire world around her is about to mourn. Back in the day she hunted rogue mages deemed threats to everyone around them; now she's a dedicated weirdo professor who takes her job seriously while accidentally making the whole class burst out laughing with bone-dry humor and bizarre mid-lecture tangents. Her single pink hair highlight matches her closest friend, Tabitha.",
       stats: [
         { label: "Real Name", value: "[REDACTED] (Codename: Shrike)" },
         { label: "Former Occupation", value: "Sanctioned Mage-Killer" },
-        { label: "Residency", value: "Permanent Mountain Resident" },
+        { label: "Closest Friend", value: "Tabitha (Matching dyed hair highlights)" },
         { label: "Lecture Hazard", value: "Random tangents on weapons & world climates" }
       ],
       expressions: [
@@ -390,6 +403,8 @@ window.STORY_DATA = {
         }
       ],
       upcomingExpressions: ["Dry Amusement (Soon)", "Serious (Soon)", "Combat (Soon)"],
+      indoorExpressions: [],
+      indoorPlaceholder: "SHRIKE'S INDOOR ART · COMING SOON\n(Faculty office: immaculate desk, three antique blades, one warm teacup from Tabitha.)",
       widgetType: "tangents",
       tangents: [
         {
@@ -443,6 +458,8 @@ window.STORY_DATA = {
         }
       ],
       upcomingExpressions: ["Smug (Soon)", "Prank Mode (Soon)", "Skill (Soon)"],
+      indoorExpressions: [],
+      indoorPlaceholder: "KAKYA'S INDOOR ART · COMING SOON\n(Still refuses to sit in a normal chair — perches directly on top of the wardrobe.)",
       widgetType: "rumors",
       rumors: [
         {
@@ -459,11 +476,11 @@ window.STORY_DATA = {
         },
         {
           price: "DEAL: Good Gossip",
-          rumor: "\"Heard Prof. Shrike talking to the Lead Researcher at 3 AM near the leyline pylons. Even she looked weirded out by the readings.\""
+          rumor: "\"Heard Prof. Shrike and Tabitha talking at 3 AM near the leyline pylons. Even Tabitha stopped smiling for a second.\""
         },
         {
           price: "DEAL: Free (Because It's Funny)",
-          rumor: "\"I hid Haller's spare sunglasses on the belltower roof. Give it ten minutes.\""
+          rumor: "\"Sometimes when I fly too high above the ridge, I hear opera singing from the mist. Yeah, no thanks. Even I don't prank THAT.\""
         }
       ],
       secret:
@@ -492,10 +509,12 @@ window.STORY_DATA = {
           label: "Neutral",
           src: "assets/images/characters/tsar_neutral.webp",
           quote: "\"Tour got frozen out, tickets refunded, Wi-Fi's at one bar because Herta's gambling again... eh. Grab a chair, I'll play the acoustic version.\"",
-          caption: "Unbothered v-kei royalty in the snow — chillest resident on the entire peak."
+          caption: "Updated portrait — unbothered v-kei royalty in the snow."
         }
       ],
       upcomingExpressions: ["Singing (Soon)", "Smile (Soon)", "Skill (Soon)"],
+      indoorExpressions: [],
+      indoorPlaceholder: "TSAR'S INDOOR ART · COMING SOON\n(Dorm corner with an upright keyboard, acoustic guitar, and a struggling webcam.)",
       widgetType: "streamCard",
       streamInfo: {
         band: "MATRYOSHKA RUBIGINOSA",
@@ -512,23 +531,175 @@ window.STORY_DATA = {
         "His elven family keeps sending furious letters that get spat straight back out of the Looping Forest at the foot of the mountain — which, honestly, is the one part of the Lockout Tsar doesn't mind at all."
     },
     {
-      id: "researcher-slot",
-      code: "F+",
-      name: "Lead Researcher & More",
-      epithet: "Permanent Staff & Upcoming Class 1 Cast",
-      role: "Dossier Slot · Ready to Expand",
-      accent: "#225c4a",
-      defaultExpression: "slot",
+      id: "tabitha",
+      code: "G",
+      name: "Tabitha",
+      epithet: "Leyline Scholar · Shrike's Closest Friend",
+      role: "Lead Researcher · Permanent Mountain Resident",
+      accent: "#d96b9a",
+      defaultExpression: "g_1",
       bio:
-        "Alongside Professor Shrike, the Lead Researcher is the other permanent mountain resident dedicated to studying the dense Ether Leyline convergence under Ice Box — now working overtime to figure out why the instruments caught nothing before the Lockout hit.",
+        "Ice Box's Lead Researcher and permanent mountain resident alongside her closest friend, Professor Shrike — the two even dyed matching single highlights in each other's hair color. Warm, endlessly pleasant, and gentle on the surface, Tabitha balances Shrike's funeral austerity effortlessly... right up until she delivers an insanely dark, deeply morbid joke with the sweetest closed-eye smile in the world. Ether Leylines are her life's work, and beneath the cozy knit scarf lies a terrifying magical specialty: manipulating human perception through toxin production and manifestation.",
       stats: [
-        { label: "Lead Researcher", value: "Permanent Resident · Dossier Coming Soon" },
-        { label: "Current Cast", value: "Herta (A) · Haller (B) · Shrike (C) · Kakya (D) · Tsar (E)" },
-        { label: "Expandable", value: "Drop new sprites into assets/images/characters/" }
+        { label: "Specialty", value: "Perception Manipulation via Toxins" },
+        { label: "Life's Work", value: "Ether Leyline Theory & Mapping" },
+        { label: "Closest Friend", value: "Prof. Shrike (Matching hair highlights)" },
+        { label: "Humor Style", value: "Warm smile → Insanely dark deadpan joke" }
       ],
-      expressions: [],
+      expressions: [
+        {
+          id: "g_1",
+          code: "g_1",
+          label: "Neutral",
+          src: "assets/images/characters/tabitha_neutral.webp",
+          quote: "\"Oh, good morning! You look wonderfully rested — which is lucky, because if the leyline pressure spikes 3% higher we'll all vaporize before lunch! Tea?\"",
+          caption: "Warm, radiant, deeply pleasant. Probably holding a clipboard full of catastrophic math."
+        },
+        {
+          id: "g_10",
+          code: "g_10 · SKILL",
+          label: "✦ Skill Usage",
+          src: "assets/images/characters/tabitha_skill.webp",
+          isSkill: true,
+          skillModeClass: "is-toxin-mode",
+          quote: "\"Don't panic — what you're seeing isn't real. Well, mostly. Hold your breath for six seconds and tell me which reflection is blinking.\"",
+          caption: "Toxin Manifestation active — crimson eyes open as perception fractures like glass."
+        }
+      ],
+      upcomingExpressions: ["Researching (Soon)", "Dark Joke (Soon)"],
+      indoorExpressions: [],
+      indoorPlaceholder: "TABITHA'S INDOOR ART · COMING SOON\n(Leyline lab overflowing with tea mugs, botanical toxin vials, and Shrike's spare coat.)",
+      widgetType: "darkJokes",
+      darkJokes: [
+        {
+          setup: "MORNING GREETING",
+          line: "\"Bundle up tight today, sweethearts! Hypothermia makes people hallucinate warmth right before the end — and honestly, I'd hate for nature to steal my job.\""
+        },
+        {
+          setup: "LEYLINE REPORT",
+          line: "\"Great news! The ether density stabilized. Bad news: if my math is off by a decimal, the dorms might fold inside-out. Want a scone?\""
+        },
+        {
+          setup: "ABOUT SHRIKE",
+          line: "\"Oh, don't mind Shrike's face — she's actually in a lovely mood today. She hasn't mentally measured anyone's neck for a garrote since breakfast!\""
+        },
+        {
+          setup: "TOXIN SAFETY",
+          line: "\"Relax, I only synthesize perception-warping spores when someone touches my leyline charts without asking. You haven't touched them... have you?\""
+        }
+      ],
       secret:
-        "Send over the Lead Researcher's profile or any new student sprites whenever you're ready and they'll slot straight into this roster!"
+        "Tabitha knows more about the mountain's leyline grid than anyone alive — and the fact that her instruments recorded literally zero distortion before the Lockout has quietly convinced her that whatever sealed the mountain isn't using standard ether mechanics at all."
+    },
+    {
+      id: "knight",
+      code: "H",
+      name: "Bannerholder (TBD)",
+      epithet: "Pride of the University (On Paper) · Messiest Knight-Mage",
+      role: "Class 1 Banner Knight-Mage · Knight Order",
+      accent: "#e06214",
+      defaultExpression: "h_1",
+      bio:
+        "Every mage university campus is assigned an official Bannerholder from the Knight Order — elite knight-mages who work hand-in-hand with mages as living symbols of honor and protection. She WOULD be the shining pride of the university if she weren't also the single loudest, messiest bannerholder in the order. Undeniably talented, genuinely courageous, and radiating unfiltered shoujo-anime protagonist energy, she is equal parts inspiring hero and bombastic, over-the-top walking spectacle — making her the absolute perfect fit for Ice Box.",
+      stats: [
+        { label: "Affiliation", value: "Knight Order (Campus Bannerholder)" },
+        { label: "Combat & Magic", value: "Undeniably Talented & Fearless" },
+        { label: "Energy", value: "Peak Shoujo Protag · Bombastic · Over-the-Top" },
+        { label: "Reputation", value: "Messiest Bannerholder in the Order" }
+      ],
+      expressions: [
+        {
+          id: "h_1",
+          code: "h_1 · OUTDOORS",
+          label: "Neutral",
+          src: "assets/images/characters/knight_outdoors.webp",
+          quote: "\"FEAR NOT, CLASS 1!! As long as the Ice Box Banner flies high, no blizzard, no leyline, and NO overdue essay can break our spirit!!\"",
+          caption: "Outdoors uniform — white-and-orange cloak billowing, banner raised against the mountain wind."
+        }
+      ],
+      upcomingExpressions: ["Battle Cry (Soon)", "Flustered (Soon)", "Skill (Soon)"],
+      indoorExpressions: [
+        {
+          id: "h_i_1",
+          code: "h_i_1 · INDOORS",
+          label: "Dorm / Indoors",
+          src: "assets/images/characters/knight_indoors.webp",
+          quote: "\"Welcome to headquarters—uh, ignore the textbooks on the floor! A true Bannerholder organizes by heroic intuition!\"",
+          caption: "Indoors attire — cozy Ice Box dorm room with the snowy peak outside the window."
+        }
+      ],
+      widgetType: "knightLog",
+      knightLogs: [
+        {
+          tag: "HEROIC DEED",
+          text: "Single-handedly braced the village footbridge against a sudden snowslide while delivering a 90-second speech about friendship and duty."
+        },
+        {
+          tag: "INCIDENT #14",
+          text: "Accidentally knocked down two hallway chandeliers trying to salute Professor Shrike indoors with a nine-foot banner pole."
+        },
+        {
+          tag: "MORALE BOOST",
+          text: "Challenged Haller to an honorable snow-sparring match to raise class spirits; both got grounded by Shrike within four minutes."
+        },
+        {
+          tag: "ORDER REVIEW",
+          text: "Knight Order HQ report: 'Courage: S+. Combat Magic: S. Impulse Control: F-. Conclusion: Leave her at Ice Box, they deserve each other.'"
+        }
+      ],
+      secret:
+        "Despite all the theatrical poses and shattered doorways, she genuinely carries the weight of the Ice Box banner on her shoulders — if the Lockout turns lethal, she is ready to stand between the entire village and whatever comes down the mountain."
+    },
+    {
+      id: "witch",
+      code: "???",
+      isSecret: true,
+      name: "The Witch of the Mountain",
+      epithet: "Unregistered Folklore Entity · Opera Voice of the Peaks",
+      role: "SECRET FILE · Soft-Magic Anomaly (Name Unknown)",
+      accent: "#d8ab52",
+      defaultExpression: "f_1",
+      bio:
+        "Not native to the mountain — yet she has dwelled among its highest pines for five generations, long enough to belong to the peak more than anyone alive. A hauntingly beautiful owl beastfolk and opera singer occasionally heard echoing across the snowbound ridges. She delights in quietly observing mortals and gently nudging travelers until they lose their way. In a rigorous hard-magic world governed by ether formulas and university licenses, she is an impossible outlier: unimaginably powerful, operating entirely on pure, dreamlike folklore.",
+      stats: [
+        { label: "True Name", value: "Unknown" },
+        { label: "Species", value: "Owl Beastfolk" },
+        { label: "Magic System", value: "Pure Folklore (Soft Magic in a Hard-Magic World)" },
+        { label: "Residency", value: "5 Generations atop the Mountain (Non-Native)" }
+      ],
+      expressions: [
+        {
+          id: "f_1",
+          code: "f_1 · ARCHIVE",
+          label: "Apparition",
+          src: "assets/images/characters/witch_neutral.webp",
+          quote: "\"Ah... you turned left at the second pine again. How wonderfully stubborn. Stay a little longer — the second act has only just begun.\"",
+          caption: "Sighted through falling snow — black opera gloves, white owl plumage, golden gaze."
+        }
+      ],
+      indoorExpressions: [],
+      indoorPlaceholder: "NO INDOOR RECORD EXISTS\n(She does not step inside university walls — only watches from the pines.)",
+      widgetType: "folklore",
+      folkloreNotes: [
+        {
+          motif: "ARIA IN THE MIST",
+          text: "Travelers report a clear, aching operatic soprano drifting down from the high treeline right before compass needles begin spinning."
+        },
+        {
+          motif: "RULE OF FOLKLORE",
+          text: "Tabitha's ether gauges cannot measure her. Her magic bends to myth, cadence, promises, and superstition — never equations."
+        },
+        {
+          motif: "FIVE GENERATIONS",
+          text: "Great-grandparents in the village remember the same black-gloved silhouette with mottled owl wings listening from the ridge."
+        },
+        {
+          motif: "THE LOCKOUT?",
+          text: "Mischievous, observant, and fond of getting people lost — whether she caused the Lockout or is merely enjoying the audience remains unknown."
+        }
+      ],
+      secret:
+        "UNVERIFIED NOTE: Unlike every mage on campus, she does not need a university diploma, a casting circle, or a leyline formula. If you hear her singing from the summit, do not applaud — an encore on this mountain lasts until spring."
     }
   ],
 
@@ -536,16 +707,16 @@ window.STORY_DATA = {
     {
       title: "Ice Box Campus & Dorms",
       meta: "ANNEX · CLASS 1 QUARTERS",
-      image: "assets/images/characters/shrike_neutral.webp",
+      image: "assets/images/characters/knight_indoors.webp",
       description:
-        "One lecture hall, drafty dorm rooms, Shrike's unexpectedly hilarious weapon tangents, abysmal Wi-Fi, and the highest concentration of mage delinquents per square meter."
+        "One lecture hall, warm-lit dorm rooms overlooking the peaks, Shrike's deadpan weapon tangents, abysmal Wi-Fi, and the highest concentration of mage delinquents per square meter."
     },
     {
       title: "Ether Leyline Research Wing",
-      meta: "RESTRICTED · HIGH DENSITY",
-      image: "assets/images/characters/herta_skill.webp",
+      meta: "RESTRICTED · TABITHA'S LAB",
+      image: "assets/images/characters/tabitha_skill.webp",
       description:
-        "Built right over the mountain's leyline crossings. Packed with ether gauges that insisted everything was fine right up until the world locked shut."
+        "Built right over the mountain's leyline crossings. Tabitha's life's work — packed with tea mugs, botanical toxin samples, and ether gauges that missed the Lockout completely."
     },
     {
       title: "Ice Box Village & Rooftops",
@@ -555,11 +726,11 @@ window.STORY_DATA = {
         "Snow-capped roofs where Kakya perches like a gargoyle, normal folk and beastfolk shopkeepers who treat chaotic mages like ordinary neighbors, and Haller's blood popsicle freezer."
     },
     {
-      title: "The Looping Forest & Ridge",
-      meta: "PERIMETER · LOCKOUT BOUNDARY",
-      image: "assets/images/characters/tsar_neutral.webp",
+      title: "The High Pines & Looping Forest",
+      meta: "PERIMETER · FOLKLORE TERRITORY",
+      image: "assets/images/characters/witch_neutral.webp",
       description:
-        "Cross the treeline going down and you snap back to the village; walk in from outside and the woods spit you away from the mountain. Try flying, and the sky turns white."
+        "Cross the treeline going down and you snap back to the village; walk in from outside and the woods spit you out. High in the misty pines, an opera voice echoes across the snow."
     }
   ],
 

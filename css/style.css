@@ -406,6 +406,16 @@ a {
   box-shadow: 0 18px 46px rgba(143, 29, 61, 0.24), 0 0 0 1px rgba(20, 184, 196, 0.35);
 }
 
+.hero-frame.is-blossom {
+  border-color: rgba(217, 107, 154, 0.72);
+  box-shadow: 0 18px 46px rgba(217, 107, 154, 0.24), 0 0 0 1px rgba(20, 24, 33, 0.25);
+}
+
+.hero-frame.is-blaze {
+  border-color: rgba(224, 98, 20, 0.72);
+  box-shadow: 0 18px 46px rgba(224, 98, 20, 0.24), 0 0 0 1px rgba(224, 98, 20, 0.3);
+}
+
 .hero-frame img {
   width: 100%;
   height: auto;
@@ -463,6 +473,16 @@ a {
 .hero-frame.is-wine .pulse-dot {
   background: #36e2ee;
   box-shadow: 0 0 12px #36e2ee;
+}
+
+.hero-frame.is-blossom .pulse-dot {
+  background: #f59ac0;
+  box-shadow: 0 0 12px #f59ac0;
+}
+
+.hero-frame.is-blaze .pulse-dot {
+  background: #ff8c38;
+  box-shadow: 0 0 12px #ff8c38;
 }
 
 @keyframes pulse {
@@ -833,6 +853,38 @@ a {
   background: #fff !important;
 }
 
+/* Secret Character Pill (F — The Witch of the Mountain) */
+.char-pill.is-secret {
+  background: linear-gradient(135deg, #12141c, #1d1a16);
+  border: 1px dashed rgba(216, 171, 82, 0.7);
+  color: #ebd49d;
+  box-shadow: 0 4px 16px rgba(14, 16, 21, 0.22);
+}
+
+.char-pill.is-secret:hover {
+  background: linear-gradient(135deg, #191c26, #28231a);
+  color: #fff3d1;
+  border-color: #e8be66;
+}
+
+.char-pill.is-secret.is-active {
+  background: linear-gradient(135deg, #14161e, #2b2317);
+  border: 1px solid #e8be66;
+  color: #fff3d1;
+  box-shadow: 0 0 22px rgba(216, 171, 82, 0.35);
+}
+
+.secret-pill-tag {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(216, 171, 82, 0.18);
+  color: #f0ca78;
+  border: 1px solid rgba(216, 171, 82, 0.42);
+}
+
 .char-card {
   position: relative;
   overflow: hidden;
@@ -867,6 +919,263 @@ a {
 
 .char-card.is-skill-mode::before {
   background: linear-gradient(90deg, var(--ether), var(--ether-glow));
+}
+
+/* Crimson Shattered-Perception Toxin Mode (Tabitha g_10) */
+.char-card.is-toxin-mode {
+  background: linear-gradient(155deg, #160c14 0%, #24101c 58%, #130c12 100%);
+  color: #fceef3;
+  border-color: rgba(235, 58, 86, 0.72);
+  box-shadow: 0 24px 60px rgba(190, 24, 52, 0.34);
+}
+
+.char-card.is-toxin-mode::before {
+  background: linear-gradient(90deg, #ff2a4b, #f395bd);
+}
+
+/* Gothic Folklore Secret Character Mode (F — The Witch of the Mountain) */
+.char-card.is-secret-mode {
+  background:
+    radial-gradient(640px 380px at 82% 14%, rgba(216, 171, 82, 0.14), transparent 62%),
+    linear-gradient(160deg, #0d0f14 0%, #151412 58%, #0e1214 100%);
+  color: #f4eee1;
+  border-color: rgba(216, 171, 82, 0.55);
+  box-shadow: 0 26px 64px rgba(10, 11, 16, 0.48), 0 0 0 1px rgba(216, 171, 82, 0.2);
+}
+
+.char-card.is-secret-mode::before {
+  background: linear-gradient(90deg, #6e5423, #e6be6c, #6e5423);
+}
+
+.char-card.is-toxin-mode .char-bio,
+.char-card.is-toxin-mode .expr-caption,
+.char-card.is-secret-mode .char-bio,
+.char-card.is-secret-mode .expr-caption {
+  color: #d6c9d2;
+}
+
+.char-card.is-secret-mode .char-bio,
+.char-card.is-secret-mode .expr-caption {
+  color: #cfc6b4;
+}
+
+.char-card.is-toxin-mode .fact-box,
+.char-card.is-secret-mode .fact-box {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.char-card.is-toxin-mode .fact-label { color: #f2a9c2; }
+.char-card.is-secret-mode .fact-label { color: #d8ab52; }
+
+.char-card.is-toxin-mode .fact-val,
+.char-card.is-secret-mode .fact-val {
+  color: #ffffff;
+}
+
+.char-card.is-toxin-mode .char-quote {
+  background: rgba(235, 58, 86, 0.16);
+  border-left-color: #ff4463;
+  color: #fff2f6;
+}
+
+.char-card.is-secret-mode .char-quote {
+  background: rgba(216, 171, 82, 0.1);
+  border-left-color: #e6be6c;
+  color: #fbf4e4;
+}
+
+.char-card.is-toxin-mode .char-role { color: #ff6b85; }
+.char-card.is-secret-mode .char-role { color: #e6be6c; }
+.char-card.is-toxin-mode .char-epithet { color: #f0b2c8; }
+.char-card.is-secret-mode .char-epithet { color: #b8ab92; }
+
+.char-card.is-toxin-mode .expr-btn,
+.char-card.is-secret-mode .expr-btn {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #e6dce2;
+}
+
+.char-card.is-toxin-mode .expr-btn.is-active {
+  background: linear-gradient(135deg, #d92646, #ff5d78);
+  border-color: transparent;
+  color: #fff;
+}
+
+.char-card.is-secret-mode .expr-btn.is-active {
+  background: linear-gradient(135deg, #9c7429, #d8ab52);
+  border-color: transparent;
+  color: #12100c;
+  font-weight: 700;
+}
+
+.char-card.is-toxin-mode .char-widget {
+  background: rgba(235, 58, 86, 0.12);
+  border-color: rgba(255, 93, 120, 0.35);
+}
+
+.char-card.is-secret-mode .char-widget {
+  background: rgba(216, 171, 82, 0.08);
+  border-color: rgba(216, 171, 82, 0.34);
+}
+
+.char-card.is-toxin-mode .widget-title { color: #ff7a92; }
+.char-card.is-secret-mode .widget-title { color: #e6be6c; }
+
+.char-card.is-toxin-mode .secret-toggle,
+.char-card.is-secret-mode .secret-toggle {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #f5eef2;
+}
+
+.char-card.is-toxin-mode .secret-note {
+  background: rgba(255, 68, 99, 0.12);
+  border-color: rgba(255, 68, 99, 0.35);
+  color: #fff1f5;
+}
+
+.char-card.is-secret-mode .secret-note {
+  background: rgba(216, 171, 82, 0.1);
+  border-color: rgba(216, 171, 82, 0.36);
+  color: #f7efe0;
+}
+
+.char-card.is-secret-mode .char-placeholder,
+.char-card.is-toxin-mode .char-placeholder,
+.char-card.is-skill-mode .char-placeholder {
+  color: #c8c0b4;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* Outdoors / Indoors Segmented Switcher */
+.scene-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--bg-paper);
+  border: 1px solid var(--border);
+}
+
+.char-card.is-skill-mode .scene-tabs,
+.char-card.is-toxin-mode .scene-tabs,
+.char-card.is-secret-mode .scene-tabs {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.scene-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  border: none;
+  background: transparent;
+  color: var(--ink-mid);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.scene-tab:hover {
+  color: var(--ink-deep);
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.scene-tab.is-active {
+  background: var(--ink-deep);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(18, 30, 51, 0.16);
+}
+
+.char-card.is-skill-mode .scene-tab,
+.char-card.is-toxin-mode .scene-tab,
+.char-card.is-secret-mode .scene-tab {
+  color: #c8d2e6;
+}
+
+.char-card.is-skill-mode .scene-tab.is-active {
+  background: linear-gradient(135deg, #7c5af5, #2db7c9);
+  color: #fff;
+}
+
+.char-card.is-toxin-mode .scene-tab.is-active {
+  background: linear-gradient(135deg, #d92646, #ff5d78);
+  color: #fff;
+}
+
+.char-card.is-secret-mode .scene-tab.is-active {
+  background: linear-gradient(135deg, #9c7429, #d8ab52);
+  color: #12100c;
+}
+
+.scene-tab-count {
+  font-size: 0.64rem;
+  opacity: 0.72;
+}
+
+.secret-file-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(216, 171, 82, 0.14);
+  border: 1px solid rgba(216, 171, 82, 0.45);
+  color: #f0ca78;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  margin-bottom: 12px;
+}
+
+.folk-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(216, 171, 82, 0.2);
+  color: #f0ca78;
+  font-weight: 600;
+  margin-right: 6px;
+}
+
+.darkjoke-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(217, 107, 154, 0.16);
+  color: #b53f75;
+  font-weight: 600;
+  margin-right: 6px;
+}
+
+.char-card.is-toxin-mode .darkjoke-tag {
+  background: rgba(255, 93, 120, 0.22);
+  color: #ff9ab0;
+}
+
+.knight-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(224, 98, 20, 0.16);
+  color: #b84b08;
+  font-weight: 600;
+  margin-right: 6px;
 }
 
 .char-card.is-skill-mode .char-bio,

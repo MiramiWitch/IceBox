@@ -127,13 +127,18 @@
   }
   renderLore();
 
-  /* ---------- 4. Section 03: Character Roster & Expression Viewer ---------- */
+  /* ---------- 4. Section 03: Character Roster, Outdoors/Indoors & Expression Viewer ---------- */
   const charSelector = $("#char-selector");
   const charStage = $("#char-stage");
   let activeCharIdx = 0;
+  const activeSceneByChar = {};
   const activeExprByChar = {};
   data.characters.forEach((c) => {
-    activeExprByChar[c.id] = c.defaultExpression || (c.expressions[0]?.id ?? "");
+    activeSceneByChar[c.id] = "outdoors";
+    activeExprByChar[c.id] = {
+      outdoors: c.defaultExpression || (c.expressions[0]?.id ?? ""),
+      indoors: (c.indoorExpressions && c.indoorExpressions[0]?.id) || ""
+    };
   });
 
   function renderCharacters() {
@@ -143,28 +148,55 @@
     charSelector.innerHTML = data.characters
       .map(
         (ch, idx) => `
-      <button type="button" class="char-pill ${idx === activeCharIdx ? "is-active" : ""}" role="tab" aria-selected="${idx === activeCharIdx}" data-idx="${idx}">
+      <button type="button" class="char-pill ${ch.isSecret ? "is-secret" : ""} ${idx === activeCharIdx ? "is-active" : ""}" role="tab" aria-selected="${idx === activeCharIdx}" data-idx="${idx}">
         <span class="char-pill-dot" style="background:${escapeAttr(ch.accent || "#214eb5")}"></span>
-        ${ch.code ? `<span style="opacity:0.65;font-family:var(--font-mono);font-size:0.75rem">${escapeHtml(ch.code)}</span>` : ""}
-        ${escapeHtml(ch.name)}
+        ${ch.code ? `<span style="opacity:0.68;font-family:var(--font-mono);font-size:0.75rem">${escapeHtml(ch.code)}</span>` : ""}
+        ${escapeHtml(ch.isSecret ? "The Witch" : ch.name)}
+        ${ch.isSecret ? `<span class="secret-pill-tag">SECRET</span>` : ""}
       </button>`
       )
       .join("");
 
-    const exprId = activeExprByChar[c.id];
-    const activeExpr =
-      c.expressions.find((e) => e.id === exprId) || c.expressions[0] || null;
-    const isSkillMode = Boolean(activeExpr && activeExpr.isSkill);
+    const scene = activeSceneByChar[c.id] || "outdoors";
+    const outdoorList = c.expressions || [];
+    const indoorList = c.indoorExpressions || [];
+    const curList = scene === "indoors" ? indoorList : outdoorList;
+
+    const exprId = activeExprByChar[c.id][scene];
+    const activeExpr = curList.find((e) => e.id === exprId) || curList[0] || null;
+
+    // Determine card special visual mode (Secret Witch mode, Herta Ether Skill mode, or Tabitha Toxin Skill mode)
+    let cardModeClass = "";
+    if (c.isSecret) {
+      cardModeClass = "is-secret-mode";
+    } else if (activeExpr && activeExpr.isSkill) {
+      cardModeClass = activeExpr.skillModeClass || "is-skill-mode";
+    }
 
     const portraitHtml = activeExpr
       ? `<img src="${escapeAttr(activeExpr.src)}" alt="${escapeAttr(c.name)} — ${escapeAttr(activeExpr.label)}" data-lightbox-src="${escapeAttr(activeExpr.src)}" data-lightbox-cap="${escapeAttr(c.name)} · ${escapeAttr(activeExpr.label)} (${escapeAttr(activeExpr.code)})" />
          <span class="sprite-code-badge">${escapeHtml(activeExpr.code)}</span>`
-      : `<div class="char-placeholder">FACULTY &amp; CLASSMATES<br />Drop new sprites into assets/images/characters/</div>`;
+      : `<div class="char-placeholder">${escapeHtml(
+          scene === "indoors"
+            ? c.indoorPlaceholder || "INDOORS ARTWORK · COMING SOON"
+            : "ARTWORK SLOT · COMING SOON"
+        ).replace(/\n/g, "<br />")}</div>`;
 
+    const sceneTabsHtml = `
+      <div class="scene-tabs" role="tablist" aria-label="${escapeAttr(c.name)} setting">
+        <button type="button" class="scene-tab ${scene === "outdoors" ? "is-active" : ""}" role="tab" aria-selected="${scene === "outdoors"}" data-scene="outdoors">
+          ❄ Outdoors <span class="scene-tab-count">(${outdoorList.length})</span>
+        </button>
+        <button type="button" class="scene-tab ${scene === "indoors" ? "is-active" : ""}" role="tab" aria-selected="${scene === "indoors"}" data-scene="indoors">
+          ⌂ Indoors <span class="scene-tab-count">(${indoorList.length})</span>
+        </button>
+      </div>`;
+
+    const upcoming = scene === "outdoors" ? (c.upcomingExpressions || []) : [];
     const exprButtonsHtml =
-      c.expressions.length > 0 || (c.upcomingExpressions && c.upcomingExpressions.length > 0)
+      curList.length > 0 || upcoming.length > 0
         ? `<div class="expr-bar" role="tablist" aria-label="${escapeAttr(c.name)} expressions">
-            ${c.expressions
+            ${curList
               .map(
                 (e) => `
               <button type="button" class="expr-btn ${e.id === activeExpr?.id ? "is-active" : ""} ${e.isSkill ? "is-skill-btn" : ""}" data-expr-id="${escapeAttr(e.id)}">
@@ -172,7 +204,7 @@
               </button>`
               )
               .join("")}
-            ${(c.upcomingExpressions || [])
+            ${upcoming
               .map((u) => `<button type="button" class="expr-btn" disabled>${escapeHtml(u)}</button>`)
               .join("")}
           </div>`
@@ -244,23 +276,64 @@
             ${st.setlist.map((song) => `<li>${escapeHtml(song)}</li>`).join("")}
           </ul>
         </div>`;
+    } else if (c.widgetType === "folklore" && c.folkloreNotes) {
+      const first = c.folkloreNotes[0];
+      widgetHtml = `
+        <div class="char-widget">
+          <div class="widget-head">
+            <span class="widget-title">☾ Folklore Echoes · Mountain Aria</span>
+            <button type="button" class="oracle-btn" id="folklore-btn">Listen Deeper</button>
+          </div>
+          <p class="oracle-output" id="folklore-output">
+            <span class="folk-tag">${escapeHtml(first.motif)}</span>${escapeHtml(first.text)}
+          </p>
+        </div>`;
+    } else if (c.widgetType === "darkJokes" && c.darkJokes) {
+      const first = c.darkJokes[0];
+      widgetHtml = `
+        <div class="char-widget">
+          <div class="widget-head">
+            <span class="widget-title">✿ Tabitha's Warm-to-Dark Check-In</span>
+            <button type="button" class="oracle-btn" id="darkjoke-btn">Ask About Research</button>
+          </div>
+          <p class="oracle-output" id="darkjoke-output">
+            <span class="darkjoke-tag">${escapeHtml(first.setup)}</span>${escapeHtml(first.line)}
+          </p>
+        </div>`;
+    } else if (c.widgetType === "knightLog" && c.knightLogs) {
+      const first = c.knightLogs[0];
+      widgetHtml = `
+        <div class="char-widget">
+          <div class="widget-head">
+            <span class="widget-title">⚑ Knight Order Field Log</span>
+            <button type="button" class="oracle-btn" id="knight-btn">Next Report</button>
+          </div>
+          <p class="oracle-output" id="knight-output">
+            <span class="knight-tag">${escapeHtml(first.tag)}</span>${escapeHtml(first.text)}
+          </p>
+        </div>`;
     }
 
+    const fallbackQuote = (outdoorList[0] && outdoorList[0].quote) || "";
+    const shownQuote = activeExpr ? activeExpr.quote : fallbackQuote;
+
     charStage.innerHTML = `
-      <article class="char-card ${isSkillMode ? "is-skill-mode" : ""}">
+      <article class="char-card ${cardModeClass}">
         <div class="char-visual-col">
           <div class="char-portrait">${portraitHtml}</div>
+          ${sceneTabsHtml}
           ${exprButtonsHtml}
           ${activeExpr ? `<p class="expr-caption">${escapeHtml(activeExpr.caption)}</p>` : ""}
         </div>
 
         <div>
+          ${c.isSecret ? `<div class="secret-file-banner">☾ UNREGISTERED FILE · SECRET CHARACTER</div>` : ""}
           <div class="char-header-row">
             <h3 class="char-name">${escapeHtml(c.name)}</h3>
             <span class="char-role">${escapeHtml(c.role)}</span>
           </div>
           <p class="char-epithet">${escapeHtml(c.epithet)}</p>
-          ${activeExpr ? `<blockquote class="char-quote">${escapeHtml(activeExpr.quote)}</blockquote>` : ""}
+          ${shownQuote ? `<blockquote class="char-quote">${escapeHtml(shownQuote)}</blockquote>` : ""}
           <p class="char-bio">${escapeHtml(c.bio)}</p>
 
           <div class="char-stats">
@@ -295,10 +368,18 @@
       });
     });
 
+    // Outdoors / Indoors tab clicks
+    charStage.querySelectorAll(".scene-tab[data-scene]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeSceneByChar[c.id] = btn.dataset.scene;
+        renderCharacters();
+      });
+    });
+
     // Expression switcher clicks
     charStage.querySelectorAll(".expr-btn[data-expr-id]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        activeExprByChar[c.id] = btn.dataset.exprId;
+        activeExprByChar[c.id][scene] = btn.dataset.exprId;
         renderCharacters();
       });
     });
@@ -339,6 +420,42 @@
         rIdx = (rIdx + 1) % c.rumors.length;
         const r = c.rumors[rIdx];
         rumorOut.innerHTML = `<span class="rumor-tag">${escapeHtml(r.price)}</span>${escapeHtml(r.rumor)}`;
+      });
+    }
+
+    // Witch Folklore Echoes button
+    const folkBtn = $("#folklore-btn");
+    const folkOut = $("#folklore-output");
+    if (folkBtn && folkOut && c.folkloreNotes) {
+      let fIdx = 0;
+      folkBtn.addEventListener("click", () => {
+        fIdx = (fIdx + 1) % c.folkloreNotes.length;
+        const f = c.folkloreNotes[fIdx];
+        folkOut.innerHTML = `<span class="folk-tag">${escapeHtml(f.motif)}</span>${escapeHtml(f.text)}`;
+      });
+    }
+
+    // Tabitha Warm-to-Dark Check-In button
+    const darkBtn = $("#darkjoke-btn");
+    const darkOut = $("#darkjoke-output");
+    if (darkBtn && darkOut && c.darkJokes) {
+      let dIdx = 0;
+      darkBtn.addEventListener("click", () => {
+        dIdx = (dIdx + 1) % c.darkJokes.length;
+        const dj = c.darkJokes[dIdx];
+        darkOut.innerHTML = `<span class="darkjoke-tag">${escapeHtml(dj.setup)}</span>${escapeHtml(dj.line)}`;
+      });
+    }
+
+    // Banner Knight-Mage Field Log button
+    const knightBtn = $("#knight-btn");
+    const knightOut = $("#knight-output");
+    if (knightBtn && knightOut && c.knightLogs) {
+      let kIdx = 0;
+      knightBtn.addEventListener("click", () => {
+        kIdx = (kIdx + 1) % c.knightLogs.length;
+        const kl = c.knightLogs[kIdx];
+        knightOut.innerHTML = `<span class="knight-tag">${escapeHtml(kl.tag)}</span>${escapeHtml(kl.text)}`;
       });
     }
 
