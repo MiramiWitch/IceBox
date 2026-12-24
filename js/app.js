@@ -370,11 +370,7 @@
         <div>
           ${c.isSecret ? `<div class="secret-file-banner">☾ UNREGISTERED FILE · SECRET CHARACTER</div>` : ""}
           <div class="char-header-row">
-            ${
-              c.nameEasterEgg
-                ? `<h3 class="char-name char-name-interactive" id="char-name-egg" title="Click to inspect real name"><span class="char-name-inner" id="char-name-inner">${escapeHtml(c.name)}</span></h3>`
-                : `<h3 class="char-name">${escapeHtml(c.name)}</h3>`
-            }
+            <h3 class="char-name">${escapeHtml(c.name)}</h3>
             <span class="char-role">${escapeHtml(c.role)}</span>
           </div>
           <p class="char-epithet">${escapeHtml(c.epithet)}</p>
@@ -385,7 +381,7 @@
             ${c.stats
               .map(
                 (s) => `
-              <div class="fact-box">
+              <div class="fact-box ${s.realNameEgg ? "fact-box-egg" : ""}" ${s.realNameEgg ? 'id="real-name-egg"' : ""}>
                 <span class="fact-label">${escapeHtml(s.label)}</span>
                 <span class="fact-val">${escapeHtml(s.value)}</span>
               </div>`
@@ -405,29 +401,29 @@
       </article>
     `;
 
-    // Kakya Name Easter Egg (Click 1: shake + "nu-uh!" stamp | Click 2: flip to ":)")
-    const nameEgg = $("#char-name-egg");
-    const nameInner = $("#char-name-inner");
-    if (nameEgg && nameInner) {
+    // Hidden Easter Egg on Kakya's REAL NAME fact box (Click 1: shake + "nu-uh!" | Click 2: flip to ":)")
+    const realNameEgg = $("#real-name-egg");
+    if (realNameEgg) {
       let eggClicks = 0;
-      nameEgg.addEventListener("click", () => {
+      realNameEgg.addEventListener("click", () => {
         eggClicks += 1;
         if (eggClicks === 1) {
-          nameEgg.classList.remove("is-shaking");
-          void nameEgg.offsetWidth;
-          nameEgg.classList.add("is-shaking");
-          if (!nameEgg.querySelector(".nu-uh-stamp")) {
+          realNameEgg.classList.remove("is-shaking");
+          void realNameEgg.offsetWidth;
+          realNameEgg.classList.add("is-shaking");
+          if (!realNameEgg.querySelector(".nu-uh-stamp")) {
             const stamp = document.createElement("span");
             stamp.className = "nu-uh-stamp";
             stamp.textContent = "nu-uh!";
-            nameEgg.appendChild(stamp);
+            realNameEgg.appendChild(stamp);
           }
         } else if (eggClicks === 2) {
-          const stamp = nameEgg.querySelector(".nu-uh-stamp");
+          const stamp = realNameEgg.querySelector(".nu-uh-stamp");
           if (stamp) stamp.remove();
-          nameEgg.classList.remove("is-shaking");
-          nameEgg.classList.add("is-flipped");
-          nameInner.textContent = ":)";
+          realNameEgg.classList.remove("is-shaking");
+          realNameEgg.classList.add("is-flipped");
+          const valEl = realNameEgg.querySelector(".fact-val");
+          if (valEl) valEl.textContent = ":)";
         }
       });
     }

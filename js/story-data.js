@@ -447,7 +447,6 @@ window.STORY_DATA = {
       id: "kakya",
       code: "D",
       name: "Kakya Paprika",
-      nameEasterEgg: true,
       epithet: "Rooftop Gargoyle & Campus Rumor Broker",
       role: "Class 1 Student · Harpy Mage",
       accent: "#c9850c",
@@ -455,7 +454,7 @@ window.STORY_DATA = {
       bio:
         "\"Kakya Paprika\" isn't even her real name — only the faculty know what's actually printed on her enrollment file. A harpy mage with a rotten attitude and an even worse addiction to pranks, she perches on ledges and rooftops like a feathered gargoyle, eavesdropping on everything and hoarding every rumor on the mountain. Pure chaotic-neutral menace, deeply annoying, and honestly a little bit evil — yet surprisingly reliable if you offer her a deal worth her time. Strangely, the Bannerholder always goes ramrod-stiff whenever Kakya walks past.",
       stats: [
-        { label: "Real Name", value: "Unknown (Faculty Eyes Only — Try clicking her name)" },
+        { label: "Real Name", value: "Unknown (Faculty Eyes Only)", realNameEgg: true },
         { label: "Species", value: "Harpy Mage" },
         { label: "Alignment", value: "Chaotic Neutral (Slightly Evil)" },
         { label: "Hobby", value: "Perching like a gargoyle · Snooping · Pranks" }

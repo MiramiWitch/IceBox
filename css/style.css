@@ -1206,29 +1206,15 @@ a {
   margin-right: 6px;
 }
 
-/* Kakya Interactive Name Easter Egg (Click 1: shake + "nu-uh!" | Click 2: flip to ":)") */
-.char-name-interactive {
+/* Hidden Easter Egg on Kakya's REAL NAME fact box (zero visual giveaway until clicked!) */
+.fact-box-egg {
   position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  cursor: pointer;
   user-select: none;
-  perspective: 600px;
-}
-
-.char-name-interactive:hover .char-name-inner {
-  text-decoration: underline dotted var(--accent);
-  text-underline-offset: 6px;
-}
-
-.char-name-inner {
-  display: inline-block;
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease, border-color 0.3s ease;
   transform-style: preserve-3d;
 }
 
-.char-name-interactive.is-shaking {
+.fact-box-egg.is-shaking {
   animation: kakyaShake 0.42s ease-in-out;
 }
 
@@ -1241,30 +1227,45 @@ a {
 }
 
 .nu-uh-stamp {
-  display: inline-block;
-  padding: 3px 10px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  padding: 4px 12px;
   border-radius: 7px;
   background: #c9850c;
   color: #fffdf7;
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.86rem;
   font-weight: 700;
   letter-spacing: 0.06em;
-  transform: rotate(-7deg);
-  box-shadow: 0 5px 14px rgba(201, 133, 12, 0.35);
+  transform: translate(-50%, -50%) rotate(-8deg);
+  box-shadow: 0 6px 16px rgba(201, 133, 12, 0.42);
+  pointer-events: none;
   animation: stampSlap 0.22s cubic-bezier(0.2, 1.4, 0.4, 1);
 }
 
 @keyframes stampSlap {
-  0% { opacity: 0; transform: scale(1.7) rotate(-14deg); }
-  100% { opacity: 1; transform: scale(1) rotate(-7deg); }
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(1.75) rotate(-15deg); }
+  100% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(-8deg); }
 }
 
-.char-name-interactive.is-flipped .char-name-inner {
+.fact-box-egg.is-flipped {
   transform: rotateX(360deg);
-  color: #c9850c;
+  background: rgba(201, 133, 12, 0.12);
+  border-color: #c9850c;
+  display: grid;
+  place-items: center;
+}
+
+.fact-box-egg.is-flipped .fact-label {
+  display: none;
+}
+
+.fact-box-egg.is-flipped .fact-val {
   font-family: var(--font-mono);
-  letter-spacing: 0.08em;
+  font-size: 1.35rem;
+  color: #c9850c;
+  letter-spacing: 0.1em;
 }
 
 .char-card.is-skill-mode .char-bio,
