@@ -1206,6 +1206,67 @@ a {
   margin-right: 6px;
 }
 
+/* Kakya Interactive Name Easter Egg (Click 1: shake + "nu-uh!" | Click 2: flip to ":)") */
+.char-name-interactive {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+  perspective: 600px;
+}
+
+.char-name-interactive:hover .char-name-inner {
+  text-decoration: underline dotted var(--accent);
+  text-underline-offset: 6px;
+}
+
+.char-name-inner {
+  display: inline-block;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+}
+
+.char-name-interactive.is-shaking {
+  animation: kakyaShake 0.42s ease-in-out;
+}
+
+@keyframes kakyaShake {
+  0%, 100% { transform: translateX(0); }
+  18% { transform: translateX(-7px) rotate(-1.5deg); }
+  38% { transform: translateX(7px) rotate(1.5deg); }
+  58% { transform: translateX(-5px) rotate(-1deg); }
+  78% { transform: translateX(4px) rotate(0.8deg); }
+}
+
+.nu-uh-stamp {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 7px;
+  background: #c9850c;
+  color: #fffdf7;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  transform: rotate(-7deg);
+  box-shadow: 0 5px 14px rgba(201, 133, 12, 0.35);
+  animation: stampSlap 0.22s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+@keyframes stampSlap {
+  0% { opacity: 0; transform: scale(1.7) rotate(-14deg); }
+  100% { opacity: 1; transform: scale(1) rotate(-7deg); }
+}
+
+.char-name-interactive.is-flipped .char-name-inner {
+  transform: rotateX(360deg);
+  color: #c9850c;
+  font-family: var(--font-mono);
+  letter-spacing: 0.08em;
+}
+
 .char-card.is-skill-mode .char-bio,
 .char-card.is-skill-mode .expr-caption {
   color: #bdd0f0;

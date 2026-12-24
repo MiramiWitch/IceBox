@@ -370,7 +370,11 @@
         <div>
           ${c.isSecret ? `<div class="secret-file-banner">☾ UNREGISTERED FILE · SECRET CHARACTER</div>` : ""}
           <div class="char-header-row">
-            <h3 class="char-name">${escapeHtml(c.name)}</h3>
+            ${
+              c.nameEasterEgg
+                ? `<h3 class="char-name char-name-interactive" id="char-name-egg" title="Click to inspect real name"><span class="char-name-inner" id="char-name-inner">${escapeHtml(c.name)}</span></h3>`
+                : `<h3 class="char-name">${escapeHtml(c.name)}</h3>`
+            }
             <span class="char-role">${escapeHtml(c.role)}</span>
           </div>
           <p class="char-epithet">${escapeHtml(c.epithet)}</p>
@@ -400,6 +404,33 @@
         </div>
       </article>
     `;
+
+    // Kakya Name Easter Egg (Click 1: shake + "nu-uh!" stamp | Click 2: flip to ":)")
+    const nameEgg = $("#char-name-egg");
+    const nameInner = $("#char-name-inner");
+    if (nameEgg && nameInner) {
+      let eggClicks = 0;
+      nameEgg.addEventListener("click", () => {
+        eggClicks += 1;
+        if (eggClicks === 1) {
+          nameEgg.classList.remove("is-shaking");
+          void nameEgg.offsetWidth;
+          nameEgg.classList.add("is-shaking");
+          if (!nameEgg.querySelector(".nu-uh-stamp")) {
+            const stamp = document.createElement("span");
+            stamp.className = "nu-uh-stamp";
+            stamp.textContent = "nu-uh!";
+            nameEgg.appendChild(stamp);
+          }
+        } else if (eggClicks === 2) {
+          const stamp = nameEgg.querySelector(".nu-uh-stamp");
+          if (stamp) stamp.remove();
+          nameEgg.classList.remove("is-shaking");
+          nameEgg.classList.add("is-flipped");
+          nameInner.textContent = ":)";
+        }
+      });
+    }
 
     // Character switcher clicks
     charSelector.querySelectorAll(".char-pill").forEach((btn) => {

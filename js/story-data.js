@@ -424,6 +424,10 @@ window.STORY_DATA = {
           line: "\"People romanticize longswords until they fight in a narrow stairwell. A short trench spike is far more polite to the architecture.\""
         },
         {
+          topic: "TO K (THOUSAND-YARD STARE)",
+          line: "\"You need to loosen up, K. You're going to give yourself an ulcer.\" (Delivered without blinking once, staring straight through the drywall into a war nobody else remembers.)"
+        },
+        {
           topic: "PEDAGOGY",
           line: "\"Do not run down the mountain again, Haller. The anomaly returns you to the village square, and you are ruining the snowdrifts.\""
         },
@@ -443,14 +447,15 @@ window.STORY_DATA = {
       id: "kakya",
       code: "D",
       name: "Kakya Paprika",
+      nameEasterEgg: true,
       epithet: "Rooftop Gargoyle & Campus Rumor Broker",
       role: "Class 1 Student · Harpy Mage",
       accent: "#c9850c",
       defaultExpression: "d_1",
       bio:
-        "\"Kakya Paprika\" isn't even her real name — only the faculty know what's actually printed on her enrollment file. A harpy mage with a rotten attitude and an even worse addiction to pranks, she perches on ledges and rooftops like a feathered gargoyle, eavesdropping on everything and hoarding every rumor on the mountain. Pure chaotic-neutral menace, deeply annoying, and honestly a little bit evil — yet surprisingly reliable if you offer her a deal worth her time.",
+        "\"Kakya Paprika\" isn't even her real name — only the faculty know what's actually printed on her enrollment file. A harpy mage with a rotten attitude and an even worse addiction to pranks, she perches on ledges and rooftops like a feathered gargoyle, eavesdropping on everything and hoarding every rumor on the mountain. Pure chaotic-neutral menace, deeply annoying, and honestly a little bit evil — yet surprisingly reliable if you offer her a deal worth her time. Strangely, the Bannerholder always goes ramrod-stiff whenever Kakya walks past.",
       stats: [
-        { label: "Real Name", value: "Unknown (Faculty Eyes Only)" },
+        { label: "Real Name", value: "Unknown (Faculty Eyes Only — Try clicking her name)" },
         { label: "Species", value: "Harpy Mage" },
         { label: "Alignment", value: "Chaotic Neutral (Slightly Evil)" },
         { label: "Hobby", value: "Perching like a gargoyle · Snooping · Pranks" }
@@ -471,8 +476,8 @@ window.STORY_DATA = {
           src: "assets/images/characters/kakya_skill.webp",
           isSkill: true,
           skillModeClass: "is-skill-mode",
-          quote: "\"Aww, did you think I was just a loudmouth rooftop nuisance? Let's settle this deal the fun way.\"",
-          caption: "Wings unfurled, ornate greatsword drawn — turns out the prankster hits hard."
+          quote: "\"Step back. The joke's over — touch him and I won't leave enough of you for the snow to cover.\"",
+          caption: "The prankster act drops completely. Cold focus, full wingspan, sworn blade drawn."
         }
       ],
       upcomingExpressions: [],
@@ -524,8 +529,8 @@ window.STORY_DATA = {
           src: "assets/images/characters/kakya_indoors_skill.webp",
           isSkill: true,
           skillModeClass: "is-skill-mode",
-          quote: "\"Breaking dorm rules? Tell K to catch me first!\"",
-          caption: "Full wingspan & conjured blade inside the dorms."
+          quote: "\"You crossed the line. Drop the weapon — I won't ask a second time.\"",
+          caption: "Zero humor, zero mercy — the real knight beneath the alias."
         }
       ],
       widgetType: "rumors",
@@ -552,7 +557,7 @@ window.STORY_DATA = {
         }
       ],
       secret:
-        "Her snooping isn't just petty entertainment — because she flies around the ridge and perches over every corner of the campus and village, Kakya has noticed tiny anomalies around the Lockout perimeter nobody on the ground has spotted yet."
+        "CLASSIFIED SPOILER: 'Kakya Paprika' is actually a high-ranking knight stationed undercover at Ice Box to protect As'birey \"Tsar\" Kallamey — sworn to his elven family, and more strictly to his sister. Only the faculty and Bannerholder (H) know who she really is. The moment she draws her blade, the chaotic prankster act vanishes completely."
     },
     {
       id: "tsar",
@@ -567,8 +572,8 @@ window.STORY_DATA = {
       stats: [
         { label: "Band", value: "Matryoshka Rubiginosa (Visual-Kei)" },
         { label: "Instruments", value: "Vocals · Piano · Guitar" },
-        { label: "Lineage", value: "Traditionalist Elven Family (Reject Heir)" },
-        { label: "Grades", value: "Top of the Charts (Zero Effort)" }
+        { label: "Grades", value: "Top of the Charts (Zero Effort)" },
+        { label: "Weird Phenomenon", value: "Every prank aimed at him inexplicably fails" }
       ],
       expressions: [
         {
@@ -596,7 +601,7 @@ window.STORY_DATA = {
         ]
       },
       secret:
-        "His elven family keeps sending furious letters that get spat straight back out of the Looping Forest at the foot of the mountain — which, honestly, is the one part of the Lockout Tsar doesn't mind at all."
+        "His elven family keeps sending furious letters that get spat straight back out of the Looping Forest — and weirdly, whenever anyone on campus tries to pull a prank on Tsar, it mysteriously fails before it even lands. Tsar just assumes he's lucky."
     },
     {
       id: "tabitha",
@@ -607,7 +612,7 @@ window.STORY_DATA = {
       accent: "#d96b9a",
       defaultExpression: "g_1",
       bio:
-        "Ice Box's Lead Researcher and permanent mountain resident alongside her closest friend, Professor Shrike — the two even dyed matching single highlights in each other's hair color. Warm, endlessly pleasant, and gentle on the surface, Tabitha balances Shrike's funeral austerity effortlessly... right up until she delivers an insanely dark, deeply morbid joke with the sweetest closed-eye smile in the world. Ether Leylines are her life's work, and beneath the cozy knit scarf lies a terrifying magical specialty: manipulating human perception through toxin production and manifestation.",
+        "Ice Box's Lead Researcher and permanent mountain resident alongside her closest friend, Professor Shrike — the two even dyed matching single highlights in each other's hair color. Warm, endlessly pleasant, and gentle on the surface, Tabitha balances Shrike's funeral austerity effortlessly... right up until she delivers an insanely dark, deeply morbid joke with the sweetest closed-eye smile in the world. She secretly loves watching the students mess around and delights in teasing K whenever Class 1 causes chaos. Ether Leylines are her life's work, and beneath the cozy knit scarf lies a terrifying magical specialty: manipulating human perception through toxin production and manifestation.",
       stats: [
         { label: "Specialty", value: "Perception Manipulation via Toxins" },
         { label: "Life's Work", value: "Ether Leyline Theory & Mapping" },
@@ -652,6 +657,10 @@ window.STORY_DATA = {
           line: "\"Oh, don't mind Shrike's face — she's actually in a lovely mood today. She hasn't mentally measured anyone's neck for a garrote since breakfast!\""
         },
         {
+          setup: "TEASING K",
+          line: "\"Oh, let them sled down the dorm stairs, K! You're only young once — and if they snap a collarbone, we have an undead student to practice splints on!\""
+        },
+        {
           setup: "TOXIN SAFETY",
           line: "\"Relax, I only synthesize perception-warping spores when someone touches my leyline charts without asking. You haven't touched them... have you?\""
         }
@@ -673,7 +682,7 @@ window.STORY_DATA = {
         { label: "Affiliation", value: "Knight Order (Campus Bannerholder)" },
         { label: "Combat & Magic", value: "Undeniably Talented & Fearless" },
         { label: "Energy", value: "Peak Shoujo Protag · Bombastic · Over-the-Top" },
-        { label: "Reputation", value: "Messiest Bannerholder in the Order" }
+        { label: "Strange Tell", value: "Goes completely stiff around Kakya (knows who she really is)" }
       ],
       expressions: [
         {
@@ -717,6 +726,10 @@ window.STORY_DATA = {
         {
           tag: "MORALE BOOST",
           text: "Challenged Haller to an honorable snow-sparring match to raise class spirits; both got grounded by Shrike within four minutes."
+        },
+        {
+          tag: "AROUND KAKYA",
+          text: "Instantly stops shouting, snaps to rigid military posture, and sweats bullets whenever Kakya casually perches nearby. Refuses to explain why."
         },
         {
           tag: "ORDER REVIEW",
