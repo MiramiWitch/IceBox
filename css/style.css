@@ -1170,6 +1170,42 @@ a {
   margin-right: 6px;
 }
 
+.movie-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(184, 29, 36, 0.15);
+  color: #9e161d;
+  font-weight: 600;
+  margin-right: 6px;
+}
+
+.undead-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(62, 133, 109, 0.16);
+  color: #296b55;
+  font-weight: 600;
+  margin-right: 6px;
+}
+
+.law-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(30, 58, 138, 0.14);
+  color: #1e3a8a;
+  font-weight: 600;
+  margin-right: 6px;
+}
+
 .char-card.is-skill-mode .char-bio,
 .char-card.is-skill-mode .expr-caption {
   color: #bdd0f0;

@@ -15,7 +15,10 @@ Companion worldview archive, Lockout Anomaly dossier, interactive character expr
   - **D · Kakya Paprika** (*Harpy Gargoyle & Rumor Broker*) — Neutral sprite (`d_1`) + Rooftop Rumor Mill & Barter Desk.
   - **E · As'birey "Tsar" Kallamey** (*Matryoshka Rubiginosa V-Kei Frontman*) — Updated neutral sprite (`e_1`) + Mountain Stream Status Card.
   - **G · Tabitha** (*Lead Researcher · Shrike's Closest Friend*) — Neutral (`g_1`) & crimson shattered-perception Skill Usage (`g_10`) + Warm-to-Dark Check-In.
-  - **H · Bannerholder (TBD)** (*Ice Box Banner Knight-Mage*) — Outdoors (`h_1`) & Indoors (`h_i_1`) sprites + Knight Order Field Log.
+  - **H · Bannerholder (TBD)** (*Ice Box Banner Knight-Mage*) — Outdoors (`h_1`) & Indoors (`h_i_1`, `h_i_2`) sprites + Knight Order Field Log.
+  - **I · Slasher Bassist (TBD)** (*Resident Slasher-Movie Looking Guy*) — Indoors (`i_i_1`, `i_i_2`) + Obscure Movie Pull widget.
+  - **J · Undead Flirt (TBD)** (*Unhurried Undead Charmer*) — Indoors (`j_i_1`, `j_i_2`) + Flirt & Durability Log.
+  - **K · Disciplinary Rep (TBD)** (*Disciplinary Committee Enforcer*) — Indoors (`k_i_1`) + Disciplinary Citation Desk.
   - **??? · The Witch of the Mountain** (*Secret File · Owl Beastfolk Opera Singer*) — Dedicated gothic-gold secret UI (`f_1`) + Folklore Echoes.
 - **Soundtrack Tape Deck:** Wired for `assets/audio/theme.mp3` with lyrics viewer and floating mini-player.
 

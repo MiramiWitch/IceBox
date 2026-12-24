@@ -134,10 +134,12 @@
   const activeSceneByChar = {};
   const activeExprByChar = {};
   data.characters.forEach((c) => {
-    activeSceneByChar[c.id] = "outdoors";
+    const hasOut = c.expressions && c.expressions.length > 0;
+    const hasIn = c.indoorExpressions && c.indoorExpressions.length > 0;
+    activeSceneByChar[c.id] = c.defaultScene || (!hasOut && hasIn ? "indoors" : "outdoors");
     activeExprByChar[c.id] = {
-      outdoors: c.defaultExpression || (c.expressions[0]?.id ?? ""),
-      indoors: (c.indoorExpressions && c.indoorExpressions[0]?.id) || ""
+      outdoors: (hasOut && (c.expressions.find((e) => e.id === c.defaultExpression)?.id || c.expressions[0].id)) || "",
+      indoors: (hasIn && (c.indoorExpressions.find((e) => e.id === c.defaultExpression)?.id || c.indoorExpressions[0].id)) || ""
     };
   });
 
@@ -179,7 +181,7 @@
       : `<div class="char-placeholder">${escapeHtml(
           scene === "indoors"
             ? c.indoorPlaceholder || "INDOORS ARTWORK · COMING SOON"
-            : "ARTWORK SLOT · COMING SOON"
+            : c.outdoorPlaceholder || "OUTDOORS ARTWORK · COMING SOON"
         ).replace(/\n/g, "<br />")}</div>`;
 
     const sceneTabsHtml = `
@@ -312,9 +314,48 @@
             <span class="knight-tag">${escapeHtml(first.tag)}</span>${escapeHtml(first.text)}
           </p>
         </div>`;
+    } else if (c.widgetType === "moviePull" && c.moviePulls) {
+      const first = c.moviePulls[0];
+      widgetHtml = `
+        <div class="char-widget">
+          <div class="widget-head">
+            <span class="widget-title">🎬 Obscure Movie Pull &amp; Dorm Notes</span>
+            <button type="button" class="oracle-btn" id="movie-btn">Next Pull</button>
+          </div>
+          <p class="oracle-output" id="movie-output">
+            <span class="movie-tag">${escapeHtml(first.ref)}</span>${escapeHtml(first.line)}
+          </p>
+        </div>`;
+    } else if (c.widgetType === "undeadLines" && c.undeadLines) {
+      const first = c.undeadLines[0];
+      widgetHtml = `
+        <div class="char-widget">
+          <div class="widget-head">
+            <span class="widget-title">~ Unhurried Flirt &amp; Durability Log</span>
+            <button type="button" class="oracle-btn" id="undead-btn">Next Line ~</button>
+          </div>
+          <p class="oracle-output" id="undead-output">
+            <span class="undead-tag">${escapeHtml(first.tag)}</span>${escapeHtml(first.line)}
+          </p>
+        </div>`;
+    } else if (c.widgetType === "citations" && c.citations) {
+      const first = c.citations[0];
+      widgetHtml = `
+        <div class="char-widget">
+          <div class="widget-head">
+            <span class="widget-title">⚖ Disciplinary Citation &amp; Surveillance Desk</span>
+            <button type="button" class="oracle-btn" id="citation-btn">Next Case File</button>
+          </div>
+          <p class="oracle-output" id="citation-output">
+            <span class="law-tag">${escapeHtml(first.statute)}</span>${escapeHtml(first.text)}
+          </p>
+        </div>`;
     }
 
-    const fallbackQuote = (outdoorList[0] && outdoorList[0].quote) || "";
+    const fallbackQuote =
+      (outdoorList[0] && outdoorList[0].quote) ||
+      (indoorList[0] && indoorList[0].quote) ||
+      "";
     const shownQuote = activeExpr ? activeExpr.quote : fallbackQuote;
 
     charStage.innerHTML = `
@@ -456,6 +497,42 @@
         kIdx = (kIdx + 1) % c.knightLogs.length;
         const kl = c.knightLogs[kIdx];
         knightOut.innerHTML = `<span class="knight-tag">${escapeHtml(kl.tag)}</span>${escapeHtml(kl.text)}`;
+      });
+    }
+
+    // Slasher Movie Pull button (I)
+    const movieBtn = $("#movie-btn");
+    const movieOut = $("#movie-output");
+    if (movieBtn && movieOut && c.moviePulls) {
+      let mIdx = 0;
+      movieBtn.addEventListener("click", () => {
+        mIdx = (mIdx + 1) % c.moviePulls.length;
+        const mp = c.moviePulls[mIdx];
+        movieOut.innerHTML = `<span class="movie-tag">${escapeHtml(mp.ref)}</span>${escapeHtml(mp.line)}`;
+      });
+    }
+
+    // Undead Flirt button (J)
+    const undeadBtn = $("#undead-btn");
+    const undeadOut = $("#undead-output");
+    if (undeadBtn && undeadOut && c.undeadLines) {
+      let uIdx = 0;
+      undeadBtn.addEventListener("click", () => {
+        uIdx = (uIdx + 1) % c.undeadLines.length;
+        const ul = c.undeadLines[uIdx];
+        undeadOut.innerHTML = `<span class="undead-tag">${escapeHtml(ul.tag)}</span>${escapeHtml(ul.line)}`;
+      });
+    }
+
+    // Disciplinary Committee Citation button (K)
+    const citationBtn = $("#citation-btn");
+    const citationOut = $("#citation-output");
+    if (citationBtn && citationOut && c.citations) {
+      let cIdx = 0;
+      citationBtn.addEventListener("click", () => {
+        cIdx = (cIdx + 1) % c.citations.length;
+        const ct = c.citations[cIdx];
+        citationOut.innerHTML = `<span class="law-tag">${escapeHtml(ct.statute)}</span>${escapeHtml(ct.text)}`;
       });
     }
 

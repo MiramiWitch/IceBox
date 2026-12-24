@@ -292,8 +292,16 @@ window.STORY_DATA = {
           caption: "Golden hour over the valley — rare unguarded moment."
         }
       ],
-      indoorExpressions: [],
-      indoorPlaceholder: "HERTA'S INDOOR ART · COMING SOON\n(Currently buried under 14 empty coffee cups & open prediction-market tabs.)",
+      indoorExpressions: [
+        {
+          id: "a_i_1",
+          code: "a_i_1 · INDOORS",
+          label: "Dorm / Neutral",
+          src: "assets/images/characters/herta_indoors_neutral.webp",
+          quote: "\"Yes, it's 3 PM. Yes, this is my first mug. No, I'm not getting off the bed unless the mountain unlocks.\"",
+          caption: "Indoors — off-shoulder band tee, plaid scarf at waist, steaming coffee, zero motivation."
+        }
+      ],
       widgetType: "oracle",
       oraclePool: [
         {
@@ -455,11 +463,71 @@ window.STORY_DATA = {
           src: "assets/images/characters/kakya_neutral.webp",
           quote: "\"Oh, hey~ Funny seeing you here. Wanna buy a secret about who broke the dorm heater, or should I just drop a snowball on you for free?\"",
           caption: "Feathered menace perched two stories above your head, already knowing your business."
+        },
+        {
+          id: "d_10",
+          code: "d_10 · SKILL",
+          label: "✦ Skill Usage",
+          src: "assets/images/characters/kakya_skill.webp",
+          isSkill: true,
+          skillModeClass: "is-skill-mode",
+          quote: "\"Aww, did you think I was just a loudmouth rooftop nuisance? Let's settle this deal the fun way.\"",
+          caption: "Wings unfurled, ornate greatsword drawn — turns out the prankster hits hard."
         }
       ],
-      upcomingExpressions: ["Smug (Soon)", "Prank Mode (Soon)", "Skill (Soon)"],
-      indoorExpressions: [],
-      indoorPlaceholder: "KAKYA'S INDOOR ART · COMING SOON\n(Still refuses to sit in a normal chair — perches directly on top of the wardrobe.)",
+      upcomingExpressions: [],
+      indoorExpressions: [
+        {
+          id: "d_i_1",
+          code: "d_i_1",
+          label: "Neutral",
+          src: "assets/images/characters/kakya_indoors_neutral.webp",
+          quote: "\"Nice dorm room you've got here. Be a shame if someone already knew what's in your desk drawer~\"",
+          caption: "Indoors — olive cardigan, snack bags, snooping at eye level."
+        },
+        {
+          id: "d_i_2",
+          code: "d_i_2",
+          label: "Joy",
+          src: "assets/images/characters/kakya_indoors_joy.webp",
+          quote: "\"Hehehe—oh, that prank landed SO clean. You should've seen the Disciplinary Committee's face!\"",
+          caption: "Pure chaotic satisfaction."
+        },
+        {
+          id: "d_i_3",
+          code: "d_i_3",
+          label: "Sad",
+          src: "assets/images/characters/kakya_indoors_sad.webp",
+          quote: "\"...What? No, I'm fine. Just got clipped by the blizzard trying to fly past the ridge again.\"",
+          caption: "Rare quiet moment when the jokes stop."
+        },
+        {
+          id: "d_i_4",
+          code: "d_i_4",
+          label: "Angry",
+          src: "assets/images/characters/kakya_indoors_angry.webp",
+          quote: "\"Touch my feathers one more time without paying up and see what happens.\"",
+          caption: "Ruffled wings, zero humor left."
+        },
+        {
+          id: "d_i_8",
+          code: "d_i_8",
+          label: "Done",
+          src: "assets/images/characters/kakya_indoors_done.webp",
+          quote: "\"Not even worth a prank. You people exhaust me.\"",
+          caption: "Completely over it."
+        },
+        {
+          id: "d_i_10",
+          code: "d_i_10 · SKILL",
+          label: "✦ Skill Usage",
+          src: "assets/images/characters/kakya_indoors_skill.webp",
+          isSkill: true,
+          skillModeClass: "is-skill-mode",
+          quote: "\"Breaking dorm rules? Tell K to catch me first!\"",
+          caption: "Full wingspan & conjured blade inside the dorms."
+        }
+      ],
       widgetType: "rumors",
       rumors: [
         {
@@ -622,10 +690,18 @@ window.STORY_DATA = {
         {
           id: "h_i_1",
           code: "h_i_1 · INDOORS",
-          label: "Dorm / Indoors",
+          label: "Salute",
           src: "assets/images/characters/knight_indoors.webp",
           quote: "\"Welcome to headquarters—uh, ignore the textbooks on the floor! A true Bannerholder organizes by heroic intuition!\"",
           caption: "Indoors attire — cozy Ice Box dorm room with the snowy peak outside the window."
+        },
+        {
+          id: "h_i_2",
+          code: "h_i_2 · INDOORS",
+          label: "Joy / Study",
+          src: "assets/images/characters/knight_indoors_joy.webp",
+          quote: "\"Hey, I'm telling you, I has serious knight potential! Once he stops hiding in dark hallways to scare freshmen, he's a natural!\"",
+          caption: "Warm sunlit study break — bright shoujo protagonist energy."
         }
       ],
       widgetType: "knightLog",
@@ -649,6 +725,175 @@ window.STORY_DATA = {
       ],
       secret:
         "Despite all the theatrical poses and shattered doorways, she genuinely carries the weight of the Ice Box banner on her shoulders — if the Lockout turns lethal, she is ready to stand between the entire village and whatever comes down the mountain."
+    },
+    {
+      id: "slasher",
+      code: "I",
+      name: "Slasher Bassist (TBD)",
+      epithet: "Resident Slasher-Movie Looking Guy · Obscure Cinephile",
+      role: "Class 1 Student · Bassist & Scare Specialist",
+      accent: "#b81d24",
+      defaultScene: "indoors",
+      defaultExpression: "i_i_1",
+      bio:
+        "Looks straight out of a midnight slasher flick — haunting shadows, intense stare, pure horror-villain framing — and landed in Ice Box for scaring the absolute shit out of people (which he definitely does on purpose). In reality? He's kinda dumb and surprisingly chill. Haller's best friend, plays bass (not really into Tsar's v-kei music, yet still hops onto Tsar's mountain streams to play bass together), and somehow the Bannerholder adores him platonically and swears he has huge knight potential. Carries an obscene, encyclopedic knowledge of ultra-obscure movies — zero elitism, just drops 1974 Czech avant-garde horror references like everyone saw them in grade school.",
+      stats: [
+        { label: "Instrument", value: "Bass (Guest-streams with Tsar)" },
+        { label: "Best Friend", value: "Haller Toshi (Also liked by Bannerholder H)" },
+        { label: "Specialty", value: "Intentionally scaring people · Encyclopedic movie brain" },
+        { label: "Reality Check", value: "Looks terrifying · Actually kinda dumb" }
+      ],
+      expressions: [],
+      outdoorPlaceholder: "OUTDOORS ART · COMING SOON\n(Standing motionlessly behind a snow-covered pine tree for no reason.)",
+      indoorExpressions: [
+        {
+          id: "i_i_1",
+          code: "i_i_1 · INDOORS",
+          label: "Neutral",
+          src: "assets/images/characters/slasher_indoors_neutral.webp",
+          quote: "\"...Oh, my bad, didn't mean to stand in the unlit doorway for ten minutes. Anyway, you know that scene in that '81 Yugoslavian synth-horror short?\"",
+          caption: "Looks like the final boss of a VHS tape. Literally just waiting for cup noodles to steep."
+        },
+        {
+          id: "i_i_2",
+          code: "i_i_2 · INDOORS",
+          label: "Joy / Grin",
+          src: "assets/images/characters/slasher_indoors_joy.webp",
+          quote: "\"Hahaha—dude, you jumped like three feet! Haller, tell him that was classic '79 gialli framing!\"",
+          caption: "Genuinely happy. Still looks like he's about to cut the dorm power lines."
+        }
+      ],
+      widgetType: "moviePull",
+      moviePulls: [
+        {
+          ref: "OBSCURE VHS PULL",
+          line: "\"Wait, you haven't seen that 1976 Hungarian snow-station thriller where the projector melts in reel three? Crazy, I thought everyone watched that.\""
+        },
+        {
+          ref: "BASS STREAM",
+          line: "\"Tsar's v-kei stuff isn't really my genre, yeah, I just like slapping bass on his 240p stream when the Wi-Fi stops dying.\""
+        },
+        {
+          ref: "KNIGHT POTENTIAL?",
+          line: "\"Bannerholder keeps telling me I've got 'the stalwart aura of a paladin.' I think she just likes that I don't flinch when she swings the flagpole.\""
+        },
+        {
+          ref: "HALLER HANGOUT",
+          line: "\"Me and Haller tried recreating a hallway jump-scare on K last night. She cited us under Statute 19-C and threw a textbook at my head.\""
+        }
+      ],
+      secret:
+        "He isn't trying to be pretentious when he references lost films from 1968 — he genuinely assumes everyone else also watched bootleg midnight cable reruns growing up."
+    },
+    {
+      id: "undead",
+      code: "J",
+      name: "Undead Flirt (TBD)",
+      epithet: "Unhurried Charmer · Weirdly Unkillable",
+      role: "Class 1 Student · Undead",
+      accent: "#3e856d",
+      defaultScene: "indoors",
+      defaultExpression: "j_i_1",
+      bio:
+        "Ice Box's resident fuckboy and effortless flirt — would genuinely flirt with a stone if it could speak back. Deeply 'open-minded', unapologetically bisexual (like literally everyone else in the cast), radiating lazy '~' energy at all times. Never in a rush, speaks in sparse unhurried lines, and just enjoys hanging out with people. Beneath the chill vibe, he is actually undead with an absurd, Zombieman-style durability and regeneration power that makes him shrug off fatal-looking accidents like a mild inconvenience. Loves teasing K endlessly, who has zero clue what he's even trying to do.",
+      stats: [
+        { label: "Species", value: "Undead" },
+        { label: "Power", value: "Absurd Durability / Regeneration (Zombieman-style)" },
+        { label: "Vibe", value: "Unhurried · Says very little · Pure '~' energy" },
+        { label: "Favorite Target", value: "Teasing K (she never gets it)" }
+      ],
+      expressions: [],
+      outdoorPlaceholder: "OUTDOORS ART · COMING SOON\n(Walking through a blizzard in a light jacket at 0.5 mph, completely unbothered.)",
+      indoorExpressions: [
+        {
+          id: "j_i_1",
+          code: "j_i_1 · INDOORS",
+          label: "Neutral",
+          src: "assets/images/characters/undead_indoors_neutral.webp",
+          quote: "\"Hey~ Pull up a chair. No rush, we've got all winter.\"",
+          caption: "Lounging at zero urgency, black nails tapping lazily on the desk."
+        },
+        {
+          id: "j_i_2",
+          code: "j_i_2 · INDOORS",
+          label: "Flirt / Warm",
+          src: "assets/images/characters/undead_indoors_joy.webp",
+          quote: "\"Cute when you're serious, you know~ ...Oh, my shoulder? It'll pop back in a minute.\"",
+          caption: "Effortless charm. Probably walked off a three-story fall ten minutes ago."
+        }
+      ],
+      widgetType: "undeadLines",
+      undeadLines: [
+        {
+          tag: "FLIRT MODE ~",
+          line: "\"Nice weather, nicer company~ ...Even if the mountain's trying to keep us here.\""
+        },
+        {
+          tag: "DURABILITY CHECK",
+          line: "\"Haller accidentally dropped an ice pillar on my ribs. Took a nap, woke up fine. Still kept my coffee upright.\""
+        },
+        {
+          tag: "TEASING K",
+          line: "\"Told K she looks dangerous in that eyepatch~ She handed me a 14-page safety pamphlet on optical PPE.\""
+        },
+        {
+          tag: "OPEN MINDED",
+          line: "\"Labels? Too much work~ If you can hold a conversation—or even just sit still—I'm interested.\""
+        }
+      ],
+      secret:
+        "Nobody in Class 1 has actually seen the upper limit of what he can walk off yet — and he's far too relaxed to ever volunteer the answer."
+    },
+    {
+      id: "committee",
+      code: "K",
+      name: "Disciplinary Rep (TBD)",
+      epithet: "Walking Legal Code · Most Violence-Prone Enforcer",
+      role: "Disciplinary Committee · Class 1 Enforcer",
+      accent: "#1e3a8a",
+      defaultScene: "indoors",
+      defaultExpression: "k_i_1",
+      bio:
+        "Every mage university campus is legally required to have one Disciplinary Committee representative — they assigned K to Ice Box because she is easily the most prone to violence out of the entire committee. She has memorized EVERY SINGLE RULE ever placed upon mages and universities and would make a terrifyingly brilliant lawyer or judge. Completely incapable of understanding jokes, wildly exaggerated in her theatrics, effortlessly stunning (neither knows nor cares), and fiercely determined to uphold every single bylaw even if the mountain starves. Immune to J's flirting purely out of literal-mindedness, convinced Herta is running an illegal operation, and 100% certain Kakya is guilty of something — just lacking concrete proof.",
+      stats: [
+        { label: "Affiliation", value: "University Disciplinary Committee (1 per campus)" },
+        { label: "Legal Knowledge", value: "100% of All Mage & University Laws" },
+        { label: "Humor Comprehension", value: "0% (Takes every joke literally)" },
+        { label: "Active Investigations", value: "Herta (Illegal ops?) · Kakya (Sus AF, no proof)" }
+      ],
+      expressions: [],
+      outdoorPlaceholder: "OUTDOORS ART · COMING SOON\n(Marching through knee-deep snow issuing citations for improper scarf regulation.)",
+      indoorExpressions: [
+        {
+          id: "k_i_1",
+          code: "k_i_1 · INDOORS",
+          label: "Neutral",
+          src: "assets/images/characters/committee_indoors_neutral.webp",
+          quote: "\"HOLD IT! Under Mage Campus Statute 404-B, unauthorized lounging, unlicensed gambling, and suspicious feather-perching are ALL punishable by immediate detention!\"",
+          caption: "Eyepatch on, arms crossed, dramatic courtroom stance in a dorm room."
+        }
+      ],
+      widgetType: "citations",
+      citations: [
+        {
+          statute: "CASE FILE: A (HERTA)",
+          text: "\"She wakes at 14:00, stares at fluctuating charts, and mutters about 'odds.' Clearly an unlicensed financial syndicate. I WILL find the ledger!\""
+        },
+        {
+          statute: "CASE FILE: D (KAKYA)",
+          text: "\"Suspicious as hell. Perches on eaves at midnight. Smiles like a felon. Zero concrete evidence—YET.\""
+        },
+        {
+          statute: "INCIDENT: J (UNDEAD)",
+          text: "\"He keeps squinting at me and saying '~'. Is it a medical spasm? I ordered him to report to the infirmary immediately.\""
+        },
+        {
+          statute: "LOCKOUT RULING",
+          text: "\"Even if the mountain seals us in until we starve, lights-out remains at 23:00 SHARP! Order does NOT freeze!\""
+        }
+      ],
+      secret:
+        "Despite threatening detention and dramatic fist-slamming at the drop of a hat, her terrifying mastery of mage law is actually a massive asset — she knows every legal loophole in the university charter if Class 1 ever needs it."
     },
     {
       id: "witch",
